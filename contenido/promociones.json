@@ -4,7 +4,8 @@
       "titulo": "Combo parrillero (ejemplo)",
       "texto": "1 kg de matambrito + 1 kg de chorizo. Promoción de ejemplo: cambiala por una real.",
       "precio": 20500,
-      "vigencia": "Válida hasta agotar stock",
+      "vigenteHasta": "2027-01-31",
+      "vigencia": "Hasta agotar stock.",
       "esEjemplo": true
     }
   ]

@@ -12,22 +12,26 @@ interface Props {
   producto: Producto;
   /** Nivel del título según dónde esté la tarjeta (h2 en una página, h3 dentro de una sección). */
   nivel?: 2 | 3;
+  /** En el celular: foto chica al lado del nombre (más baja). Se usa en los destacados del inicio. */
+  compacta?: boolean;
 }
 
-const { producto: p, nivel = 3 } = Astro.props;
+const { producto: p, nivel = 3, compacta = false } = Astro.props;
 const t = negocio.textos;
 const Titulo = `h${nivel}` as 'h2' | 'h3';
 const categoria = categorias.find((c) => c.id === p.categoria)?.nombre;
 const tienePrecio = typeof p.precio === 'number';
 ---
 
-<article class:list={['producto', { 'producto--sin-stock': !p.disponible }]}>
+<article class:list={['producto', { 'producto--sin-stock': !p.disponible, 'producto--compacta': compacta }]}>
   <div class="producto__foto">
     <Foto ruta={p.imagen} alt={p.textoAlternativo ?? ''} reemplazo={p.categoria} />
   </div>
   <div class="producto__cuerpo">
-    <Titulo class="producto__nombre">{p.nombre}</Titulo>
-    {categoria && <p class="producto__categoria">{categoria}</p>}
+    <div class="producto__cabeza">
+      <Titulo class="producto__nombre">{p.nombre}</Titulo>
+      {categoria && <p class="producto__categoria">{categoria}</p>}
+    </div>
     {p.descripcion && <p class="producto__descripcion">{p.descripcion}</p>}
     <div class="producto__pie">
       {
@@ -88,6 +92,10 @@ const tienePrecio = typeof p.precio === 'number';
     flex: 1;
     padding: var(--esp-2) var(--esp-2) var(--esp-3);
   }
+  .producto__cabeza {
+    display: flex;
+    flex-direction: column;
+  }
   .producto__nombre {
     margin-bottom: 0.25rem;
   }
@@ -144,5 +152,44 @@ const tienePrecio = typeof p.precio === 'number';
   }
   .producto__sin-stock :global(svg) {
     flex: none;
+  }
+
+  /* Tarjeta compacta (destacados del inicio en el celular) */
+  @media (max-width: 47.99rem) {
+    .producto--compacta {
+      display: grid;
+      grid-template-columns: min(6.5rem, 30%) minmax(0, 1fr);
+      column-gap: 0.875rem;
+      padding: 0.875rem 0.875rem var(--esp-2);
+    }
+    .producto--compacta .producto__foto {
+      aspect-ratio: 1;
+      border-radius: var(--radio-chico);
+      overflow: hidden;
+      align-self: start;
+    }
+    /* la imagen toma la forma cuadrada y se recorta desde el centro */
+    .producto--compacta .producto__foto :global(img) {
+      aspect-ratio: 1;
+      height: auto;
+      object-fit: cover;
+    }
+    .producto--compacta .producto__cuerpo {
+      display: contents;
+    }
+    .producto--compacta .producto__cabeza {
+      align-self: center;
+      min-width: 0;
+    }
+    .producto--compacta .producto__descripcion,
+    .producto--compacta .producto__pie {
+      grid-column: 1 / -1;
+    }
+    .producto--compacta .producto__descripcion {
+      margin: 0.75rem 0 0;
+    }
+    .producto--compacta .producto__pie {
+      padding-top: 0.75rem;
+    }
   }
 </style>

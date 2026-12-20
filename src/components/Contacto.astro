@@ -65,7 +65,7 @@ const lineaLocalidad = [dir.localidad, dir.provincia].filter(Boolean).join(', ')
               {telefonoEjemplo ? (
                 <span>{contacto.telefono}</span>
               ) : (
-                <a href={enlaceTelefono(contacto.telefono)}>{contacto.telefono}</a>
+                <a href={enlaceTelefono(contacto.telefonoInternacional ?? '')}>{contacto.telefono}</a>
               )}
             </p>
           )

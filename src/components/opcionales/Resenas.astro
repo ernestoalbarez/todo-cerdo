@@ -1,0 +1,68 @@
+---
+/** Reseñas (hasta 3). Las de ejemplo llevan la etiqueta "Reseña de ejemplo" en cada tarjeta. */
+import { negocio, resenas, ANCLAS } from '../../lib/contenido';
+
+const t = negocio.textos;
+---
+
+{
+  resenas && (
+    <section id={ANCLAS.resenas} class="seccion" aria-labelledby="resenas-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2 id="resenas-titulo">{t.secciones.resenas}</h2>
+        </div>
+        <ul class="resenas" role="list">
+          {resenas.lista.map((r) => (
+            <li>
+              <figure class="tarjeta-info resena">
+                {r.esEjemplo && <span class="marca-ejemplo">{t.resenas.etiquetaEjemplo}</span>}
+                <blockquote>
+                  <p>{r.texto}</p>
+                </blockquote>
+                <figcaption>— {r.nombre}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .resenas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--esp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .resena {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  blockquote {
+    margin: 0;
+    font-size: 1.1875rem;
+  }
+  blockquote p {
+    margin: 0;
+  }
+  blockquote p::before {
+    content: '“' / '';
+  }
+  blockquote p::after {
+    content: '”' / '';
+  }
+  figcaption {
+    margin-top: auto;
+    font-weight: 700;
+    color: var(--c-texto-suave);
+  }
+</style>

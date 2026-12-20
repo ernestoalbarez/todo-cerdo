@@ -24,6 +24,9 @@ Sitio de la carnicería "Todo Cerdo" (Kevin Borrajo). Astro 7 + TypeScript + CSS
 - Ningún texto o dato del negocio dentro de componentes: todo sale de `contenido/`.
 - Datos inventados llevan `"esEjemplo": true` (en `negocio.json`, por bloque). Mientras se publique alguno: franja "Sitio de muestra" + `noindex`. Secciones desactivadas no cuentan. `5491100000000` cuenta siempre como ejemplo.
 - Sección opcional se muestra solo si está en `true` en `secciones.json` y tiene elementos; si no, tampoco va al menú.
+- Límites en el inicio (`LIMITES` en `src/lib/contenido.ts`): reseñas 3, galería 4, promociones 2, recetas 2, preguntas 5; si hay más, el build avisa. Promociones con `vigenteHasta` vencida no se publican (el sitio es estático: hay que volver a generarlo para ocultarlas). Componentes en `src/components/opcionales/`.
+- Teléfono: `telefono` (como se muestra) + `telefonoInternacional` (+54…, para `tel:`).
+- Contenido de ejemplo: los enlaces `tel:`, redes y "Cómo llegar" solo se activan cuando el bloque no tiene `esEjemplo`.
 - Menú: máximo 5 (Productos, Cómo pedir, Entrega, 1 opcional por prioridad, Contacto). Enlaces a anclas como `/#entrega`.
 - No inventar habilitaciones, certificaciones, antigüedad, premios ni cantidad de clientes. Recetas: centro a 71 °C medido con termómetro.
 - No usar imágenes externas. Foto faltante → advertencia en build + placeholder.

@@ -1,152 +1,135 @@
 ---
-/** Entrega y retiro: de un vistazo, con "Consultanos por WhatsApp" donde falte un dato. */
+/**
+ * Entrega y retiro en una sola tarjeta con filas, fácil de leer de un vistazo.
+ * Donde falte un dato: "Consultanos por WhatsApp" con un mensaje natural (negocio.json → textos.entrega.consultas).
+ * Mientras entrega.esEjemplo sea true, toda la tarjeta lleva la marca "Dato de ejemplo".
+ */
 import Icono from './Icono.astro';
 import MarcaEjemplo from './MarcaEjemplo.astro';
 import BotonWhatsApp from './BotonWhatsApp.astro';
 import { negocio, ANCLAS } from '../lib/contenido';
-import { completar } from '../lib/formato';
 
 const e = negocio.entrega;
 const t = negocio.textos.entrega;
 
-type Dato = { titulo: string; lista?: string[]; texto?: string };
-const datos: Dato[] = [
+type Fila =
+  | { tipo: 'modo'; titulo: string; activo: boolean }
+  | { tipo: 'dato'; titulo: string; valor: string | string[] | undefined; consulta: string; lista?: boolean };
+
+const filas: Fila[] = [
+  { tipo: 'modo', titulo: t.retiro, activo: e.retiroEnLocal },
+  { tipo: 'modo', titulo: t.envio, activo: e.envioADomicilio },
   ...(e.envioADomicilio
-    ? [
-        { titulo: t.zonas, lista: e.zonas },
-        { titulo: t.dias, texto: e.dias },
-        { titulo: t.costo, texto: e.costo },
-      ]
+    ? ([
+        { tipo: 'dato', titulo: t.zonas, valor: e.zonas, consulta: t.consultas.zonas },
+        { tipo: 'dato', titulo: t.dias, valor: e.dias, consulta: t.consultas.dias },
+        { tipo: 'dato', titulo: t.costo, valor: e.costo, consulta: t.consultas.costo },
+      ] as Fila[])
     : []),
-  { titulo: t.condiciones, lista: e.condiciones },
-  { titulo: t.pagos, lista: e.formasDePago },
+  { tipo: 'dato', titulo: t.condiciones, valor: e.condiciones, consulta: t.consultas.condiciones, lista: true },
+  { tipo: 'dato', titulo: t.pagos, valor: e.formasDePago, consulta: t.consultas.pagos },
 ];
-const vacio = (d: Dato) => (d.lista ? d.lista.length === 0 : !d.texto);
-const modos = [
-  { titulo: t.retiro, activo: e.retiroEnLocal },
-  { titulo: t.envio, activo: e.envioADomicilio },
-];
+const vacio = (v: string | string[] | undefined) => (Array.isArray(v) ? v.length === 0 : !v);
 ---
 
 <section id={ANCLAS.entrega} class="seccion" aria-labelledby="entrega-titulo">
   <div class="contenedor">
     <div class="seccion__cabecera">
       <h2 id="entrega-titulo">{t.titulo}</h2>
-      {e.esEjemplo && <MarcaEjemplo />}
     </div>
 
-    <ul class="modos" role="list">
-      {
-        modos.map((m) => (
-          <li class:list={['modo', { 'modo--no': !m.activo }]}>
-            <span class="modo__icono">
-              <Icono nombre={m.activo ? 'check' : 'alerta'} />
-            </span>
-            <span>
-              <strong>{m.titulo}:</strong> {m.activo ? t.disponible : t.noDisponible}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
-
-    <dl class="datos">
-      {
-        datos.map((d) => (
-          <div class="tarjeta-info dato">
-            <dt>{d.titulo}</dt>
-            <dd>
-              {vacio(d) ? (
-                <BotonWhatsApp
-                  estilo="enlace"
-                  texto={t.consultar}
-                  mensaje={completar(t.consultarMensaje, { dato: d.titulo.toLowerCase() })}
-                />
-              ) : d.lista ? (
-                <ul>
-                  {d.lista.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p>{d.texto}</p>
-              )}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    <div class:list={['tarjeta-info', 'entrega', { 'entrega--ejemplo': e.esEjemplo }]}>
+      {e.esEjemplo && <p class="entrega__marca"><MarcaEjemplo /></p>}
+      <dl class="filas">
+        {
+          filas.map((f) => (
+            <div class="fila">
+              <dt>{f.titulo}</dt>
+              <dd>
+                {f.tipo === 'modo' ? (
+                  <span class:list={['modo', { 'modo--no': !f.activo }]}>
+                    <Icono nombre={f.activo ? 'check' : 'alerta'} />
+                    <span>{f.activo ? t.disponible : t.noDisponible}</span>
+                  </span>
+                ) : vacio(f.valor) ? (
+                  <BotonWhatsApp estilo="enlace" texto={t.consultar} mensaje={f.consulta} />
+                ) : Array.isArray(f.valor) && f.lista && f.valor.length > 1 ? (
+                  <ul>
+                    {f.valor.map((v) => (
+                      <li>{v}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span>{Array.isArray(f.valor) ? f.valor.join(', ') : f.valor}</span>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
   </div>
 </section>
 
 <style>
-  .seccion__cabecera {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
+  .entrega {
+    max-width: 52rem;
+    padding-block: var(--esp-2);
   }
-  .seccion__cabecera h2 {
+  .entrega--ejemplo {
+    border-left: 6px solid var(--c-mostaza);
+  }
+  .entrega__marca {
+    margin: 0 0 0.25rem;
+  }
+  .filas {
     margin: 0;
   }
-  .modos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--esp-2);
-    margin: 0 0 var(--esp-3);
-    padding: 0;
-    list-style: none;
-  }
-  .modo {
-    flex: 1 1 16rem;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: var(--esp-2);
-    border-radius: var(--radio);
-    background: #e6f2ea;
-    border: 2px solid var(--c-whatsapp);
-    font-size: 1.1875rem;
-  }
-  .modo__icono {
-    flex: none;
+  .fila {
     display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    background: var(--c-whatsapp);
-    color: #fff;
+    gap: 0.125rem var(--esp-3);
+    padding-block: 0.75rem;
+    border-bottom: 1px dashed var(--c-borde);
   }
-  .modo--no {
-    background: var(--c-aviso-fondo);
-    border-color: var(--c-mostaza);
+  .fila:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
   }
-  .modo--no .modo__icono {
-    background: var(--c-aviso-texto);
-  }
-  .datos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--esp-2);
-    margin: 0;
+  dt,
+  dd {
+    /* con el texto muy agrandado, las palabras largas se cortan con guion */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
   dt {
-    font-family: var(--f-titulos);
-    font-size: var(--t-h3);
     font-weight: 750;
     color: var(--c-primario-oscuro);
-    margin-bottom: 0.5rem;
   }
   dd {
     margin: 0;
+    min-width: 0;
   }
   dd ul {
     margin: 0;
     padding-left: 1.25rem;
   }
-  dd p {
-    margin: 0;
+  .modo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 700;
+    color: var(--c-whatsapp-oscuro);
+  }
+  .modo :global(svg) {
+    flex: none;
+  }
+  .modo--no {
+    color: var(--c-aviso-texto);
+  }
+  @media (min-width: 40rem) {
+    .fila {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      align-items: baseline;
+    }
   }
 </style>

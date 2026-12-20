@@ -10,7 +10,8 @@
   "contacto": {
     "esEjemplo": true,
     "whatsapp": "5491100000000",
-    "telefono": "11 0000-0000",
+    "telefono": "011 0000-0000",
+    "telefonoInternacional": "+541100000000",
     "mensajeInicial": "Hola, quiero hacer un pedido.",
     "mensajeProducto": "Hola, quiero pedir {producto}"
   },
@@ -102,7 +103,13 @@
       "disponible": "Sí",
       "noDisponible": "Por ahora no",
       "consultar": "Consultanos por WhatsApp",
-      "consultarMensaje": "Hola, quería consultar: {dato}."
+      "consultas": {
+        "zonas": "Hola, quiero consultar por las zonas de envío.",
+        "dias": "Hola, quiero consultar qué días hacen envíos.",
+        "costo": "Hola, quiero consultar cuánto cuesta el envío.",
+        "condiciones": "Hola, quiero consultar por las condiciones de entrega.",
+        "pagos": "Hola, quiero consultar por las formas de pago."
+      }
     },
     "contacto": {
       "titulo": "Contacto",
@@ -139,6 +146,25 @@
     },
     "avisoMuestra": "Sitio de muestra: datos de ejemplo",
     "marcaEjemplo": "Dato de ejemplo",
+    "resenas": {
+      "etiquetaEjemplo": "Reseña de ejemplo"
+    },
+    "recetas": {
+      "verPasos": "Ver ingredientes y pasos",
+      "ingredientes": "Ingredientes",
+      "pasos": "Paso a paso",
+      "tiempo": "Tiempo",
+      "porciones": "Rinde"
+    },
+    "promociones": {
+      "pedir": "Pedir esta promo",
+      "mensaje": "Hola, quiero la promoción {promocion}.",
+      "validaHasta": "Válida hasta el {fecha}."
+    },
+    "galeria": {
+      "sinVideo": "Tu navegador no puede mostrar este video.",
+      "descargar": "Descargar el video"
+    },
     "pie": {
       "frase": "Carnicería de cerdo. Pedí por WhatsApp.",
       "derechos": "© {anio} {nombre}"

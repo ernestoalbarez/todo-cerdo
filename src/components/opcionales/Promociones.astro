@@ -1,0 +1,92 @@
+---
+/** Promociones (1 o 2), con vigencia. Las vencidas no se publican (se decide al generar el sitio). */
+import Foto from '../Foto.astro';
+import MarcaEjemplo from '../MarcaEjemplo.astro';
+import BotonWhatsApp from '../BotonWhatsApp.astro';
+import { negocio, promociones, ANCLAS, formatearFecha } from '../../lib/contenido';
+import { formatearPrecio, completar } from '../../lib/formato';
+
+const t = negocio.textos;
+---
+
+{
+  promociones && (
+    <section id={ANCLAS.promociones} class="seccion promos" aria-labelledby="promos-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2 id="promos-titulo">{t.secciones.promociones}</h2>
+        </div>
+        <ul class="promos__lista" role="list">
+          {promociones.lista.map((p) => (
+            <li>
+              <article class="tarjeta-info promo">
+                {p.imagen && (
+                  <div class="promo__foto">
+                    <Foto ruta={p.imagen} alt={p.textoAlternativo ?? ''} />
+                  </div>
+                )}
+                <h3>
+                  {p.titulo} {p.esEjemplo && <MarcaEjemplo />}
+                </h3>
+                <p>{p.texto}</p>
+                {typeof p.precio === 'number' && <p class="promo__precio">{formatearPrecio(p.precio)}</p>}
+                <p class="promo__vigencia">
+                  {p.vigenteHasta && completar(t.promociones.validaHasta, { fecha: formatearFecha(p.vigenteHasta) })}{' '}
+                  {p.vigencia}
+                </p>
+                <BotonWhatsApp
+                  texto={t.promociones.pedir}
+                  mensaje={completar(t.promociones.mensaje, { promocion: p.titulo })}
+                  etiqueta={`${t.promociones.pedir}: ${p.titulo}`}
+                />
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .promos {
+    background: var(--c-aviso-fondo);
+    padding-block: var(--esp-4);
+  }
+  .promos__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--esp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .promo {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 2px solid var(--c-mostaza);
+  }
+  .promo__foto {
+    width: 100%;
+    margin-bottom: var(--esp-2);
+    border-radius: var(--radio-chico);
+    overflow: hidden;
+  }
+  .promo p {
+    margin-bottom: 0.5rem;
+  }
+  .promo__precio {
+    font-family: var(--f-titulos);
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+  .promo__vigencia {
+    color: var(--c-texto-suave);
+    margin-bottom: var(--esp-2) !important;
+  }
+  .promo :global(.boton) {
+    margin-top: auto;
+  }
+</style>

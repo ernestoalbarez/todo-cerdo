@@ -138,11 +138,37 @@ export const esquemaNegocio = z.strictObject({
           });
         }
       }),
+    /** Como se muestra en pantalla, en el formato habitual: "011 4567-8901" o "011 15 2345-6789". */
     telefono: textoOpcional,
+    /** Para el enlace tel:. Formato internacional: +54, 9 si es celular, código de área sin 0, número sin 15. */
+    telefonoInternacional: z
+      .string()
+      .trim()
+      .refine((v) => /^\+54\d{10,11}$/.test(v.replace(/[\s-]/g, '')), {
+        message:
+          'Escribilo en formato internacional: +54, después 9 si es celular, el código de área sin el 0 y el número sin el 15. Ejemplos: fijo 011 4567-8901 → "+541145678901"; celular 011 15 2345-6789 → "+5491123456789".',
+      })
+      .optional(),
     mensajeInicial: texto,
     mensajeProducto: texto.refine((v) => v.includes('{producto}'), {
       message: 'Tiene que incluir {producto}, que se reemplaza por el nombre del producto. Ejemplo: "Hola, quiero pedir {producto}".',
     }),
+  }).superRefine((c, ctx) => {
+    if (c.telefono && !c.telefonoInternacional) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['telefonoInternacional'],
+        message:
+          'Si cargás "telefono", agregá también "telefonoInternacional" para que el número se pueda tocar y llamar. Ejemplo: fijo 011 4567-8901 → "+541145678901"; celular 011 15 2345-6789 → "+5491123456789".',
+      });
+    }
+    if (c.telefono && /[^\d\s()+-]/.test(c.telefono)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['telefono'],
+        message: `Usá solo números, espacios, guiones y paréntesis. Escribiste "${c.telefono}".`,
+      });
+    }
   }),
   direccion: z.strictObject({
     esEjemplo,
@@ -213,9 +239,8 @@ export const esquemaNegocio = z.strictObject({
       disponible: texto,
       noDisponible: texto,
       consultar: texto,
-      consultarMensaje: texto.refine((v) => v.includes('{dato}'), {
-        message: 'Tiene que incluir {dato}, que se reemplaza por lo que se consulta. Ejemplo: "Hola, quería consultar: {dato}."',
-      }),
+      /** Mensaje de WhatsApp de "Consultanos por WhatsApp" cuando falta cada dato. */
+      consultas: z.strictObject({ zonas: texto, dias: texto, costo: texto, condiciones: texto, pagos: texto }),
     }),
     contacto: z.strictObject({
       titulo: texto,
@@ -247,6 +272,18 @@ export const esquemaNegocio = z.strictObject({
     avisoNumeroEjemplo: z.strictObject({ titulo: texto, texto: texto, mensaje: texto, cerrar: texto }),
     avisoMuestra: texto,
     marcaEjemplo: texto,
+    resenas: z.strictObject({ etiquetaEjemplo: texto }),
+    recetas: z.strictObject({ verPasos: texto, ingredientes: texto, pasos: texto, tiempo: texto, porciones: texto }),
+    promociones: z.strictObject({
+      pedir: texto,
+      mensaje: texto.refine((v) => v.includes('{promocion}'), {
+        message: 'Tiene que incluir {promocion}. Ejemplo: "Hola, quiero la promoción {promocion}."',
+      }),
+      validaHasta: texto.refine((v) => v.includes('{fecha}'), {
+        message: 'Tiene que incluir {fecha}. Ejemplo: "Válida hasta el {fecha}."',
+      }),
+    }),
+    galeria: z.strictObject({ sinVideo: texto, descargar: texto }),
     pie: z.strictObject({ frase: textoOpcional, derechos: texto }),
     accesibilidad: z.strictObject({
       saltarContenido: texto,
@@ -391,11 +428,25 @@ export const esquemaPromociones = z.strictObject({
       titulo: texto,
       texto: texto,
       precio,
+      /** Último día de la promoción, en formato AAAA-MM-DD. Vencida → no se publica (al volver a generar el sitio). */
+      vigenteHasta: z
+        .string()
+        .trim()
+        .refine((v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + 'T00:00:00')), {
+          message: 'Escribí la fecha como año-mes-día, con guiones. Ejemplo: "2027-01-31" para el 31 de enero de 2027.',
+        })
+        .optional(),
+      /** Texto libre de vigencia, por ejemplo "Hasta agotar stock." */
       vigencia: textoOpcional,
       imagen: rutaArchivo.optional(),
       textoAlternativo: textoOpcional,
       esEjemplo,
-    }).refine(conTextoAlternativo, pideTextoAlternativo),
+    })
+      .refine(conTextoAlternativo, pideTextoAlternativo)
+      .refine((p) => !!p.vigenteHasta || !!p.vigencia, {
+        path: ['vigenteHasta'],
+        message: 'Toda promoción necesita vigencia: poné "vigenteHasta" (ej.: "2027-01-31") o "vigencia" (ej.: "Hasta agotar stock.").',
+      }),
   ),
 });
 

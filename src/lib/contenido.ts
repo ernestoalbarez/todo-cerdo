@@ -190,10 +190,64 @@ export const categorias: Productos['categorias'] = productosLeidos.categorias;
 export const productos: Productos['productos'] = productosLeidos.productos;
 export const secciones: Secciones = seccionesLeidas;
 
-/** Lista de cada sección opcional, solo si está activa y tiene contenido. Si no, null. */
+/* ---------- Secciones opcionales: filtros y límites del inicio ---------- */
+
+/** Máximo de elementos de cada sección opcional en el inicio. */
+export const LIMITES: Record<SeccionOpcional, number> = {
+  resenas: 3,
+  galeria: 4,
+  promociones: 2,
+  recetas: 2,
+  preguntasFrecuentes: 5,
+};
+const NOMBRES_ELEMENTOS: Record<SeccionOpcional, [string, string]> = {
+  resenas: ['reseña', 'reseñas'],
+  galeria: ['elemento', 'elementos'],
+  promociones: ['promoción', 'promociones'],
+  recetas: ['receta', 'recetas'],
+  preguntasFrecuentes: ['pregunta', 'preguntas'],
+};
+
+/** Fecha de hoy en Argentina, como "AAAA-MM-DD" (el sitio se genera con esa fecha). */
+const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+export const formatearFecha = (iso: string) => iso.split('-').reverse().join('/');
+
+/** Filtros previos al límite: promociones vencidas y videos que no existen no se publican. */
+function filtrar(clave: SeccionOpcional, lista: unknown[]): unknown[] {
+  if (clave === 'promociones') {
+    return (lista as Promociones['lista']).filter((p) => {
+      if (!p.vigenteHasta) return true;
+      if (p.vigenteHasta < hoy) {
+        advertencias.push(
+          `promociones.json → "${p.titulo}" venció el ${formatearFecha(p.vigenteHasta)}: no se publica. Borrala o cambiale la fecha.`,
+        );
+        return false;
+      }
+      advertencias.push(
+        `promociones.json → "${p.titulo}" se publica hasta el ${formatearFecha(p.vigenteHasta)}. El sitio es estático: no se oculta sola al vencer, hay que volver a generarlo (npm run build) y subirlo después de esa fecha.`,
+      );
+      return true;
+    });
+  }
+  if (clave === 'galeria') {
+    return (lista as Galeria['lista']).filter((g) => g.tipo !== 'video' || existeArchivo(g.archivo, 'video'));
+  }
+  return lista;
+}
+
+/** Lista de cada sección opcional, solo si está activa y tiene contenido (recortada al límite). Si no, null. */
 function listaVisible<T>(clave: SeccionOpcional): T | null {
   const d = opcionales[clave];
-  return d && d.lista.length > 0 ? (d as T) : null;
+  if (!d) return null;
+  const lista = filtrar(clave, d.lista);
+  const limite = LIMITES[clave];
+  if (lista.length > limite) {
+    const [, plural] = NOMBRES_ELEMENTOS[clave];
+    advertencias.push(
+      `${archivosOpcionales[clave].archivo} tiene ${lista.length} ${plural} para publicar; en el inicio se muestran solo las primeras ${limite}. Las demás no aparecen en el sitio.`,
+    );
+  }
+  return lista.length > 0 ? ({ ...d, lista: lista.slice(0, limite) } as T) : null;
 }
 export const resenas = listaVisible<Resenas>('resenas');
 export const galeria = listaVisible<Galeria>('galeria');
@@ -233,13 +287,7 @@ export const numeroWhatsappEsEjemplo = esNumeroDeEjemplo(negocio.contacto.whatsa
 const PRIORIDAD_MENU: SeccionOpcional[] = ['resenas', 'recetas', 'preguntasFrecuentes', 'promociones', 'galeria'];
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-/**
- * Secciones opcionales que ya tienen componente en la página de inicio.
- * Una sección que todavía no se construyó no puede aparecer en el menú.
- * (Se completa en la Fase 4.)
- */
-const OPCIONALES_CONSTRUIDAS: SeccionOpcional[] = [];
-const opcionalEnMenu = PRIORIDAD_MENU.find((c) => seccionVisible[c] && OPCIONALES_CONSTRUIDAS.includes(c));
+const opcionalEnMenu = PRIORIDAD_MENU.find((c) => seccionVisible[c]);
 
 export const menu: { texto: string; href: string }[] = [
   { texto: negocio.textos.menu.productos, href: `${base}productos/` },

@@ -1,9 +1,9 @@
 /** Enlaces de teléfono y mapa. Solo se usan cuando el dato está confirmado (sin esEjemplo). */
 import type { Negocio } from './esquemas';
 
-/** "11 2345-6789" → "tel:1123456789" (se conserva el + si está). */
-export function enlaceTelefono(telefono: string): string {
-  return `tel:${telefono.replace(/[^\d+]/g, '')}`;
+/** "+54 11 4567-8901" → "tel:+541145678901" (formato internacional, validado en el esquema). */
+export function enlaceTelefono(telefonoInternacional: string): string {
+  return `tel:${telefonoInternacional.replace(/[^\d+]/g, '')}`;
 }
 
 /** Usa direccion.enlaceMapa si está; si no, arma una búsqueda de la dirección en Google Maps. */

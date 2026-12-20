@@ -1,0 +1,175 @@
+---
+/** Recetas (hasta 2). El aviso de cocción (71 °C con termómetro) queda siempre visible; los pasos van plegados. */
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import { negocio, recetas, ANCLAS } from '../../lib/contenido';
+
+const t = negocio.textos;
+---
+
+{
+  recetas && (
+    <section id={ANCLAS.recetas} class="seccion seccion--rosa" aria-labelledby="recetas-titulo">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <h2 id="recetas-titulo">{t.secciones.recetas}</h2>
+        </div>
+        <p class="coccion" role="note">
+          <Icono nombre="alerta" />
+          <strong>{recetas.avisoCoccion}</strong>
+        </p>
+        <ul class="recetas" role="list">
+          {recetas.lista.map((r) => (
+            <li>
+              <article class="tarjeta-info receta">
+                <div class="receta__cabeza">
+                  <div class="receta__foto">
+                    <Foto ruta={r.imagen} alt={r.textoAlternativo ?? ''} anchos={[240, 400]} sizes="8rem" />
+                  </div>
+                  <div>
+                    <h3>{r.titulo}</h3>
+                    {(r.tiempo || r.porciones) && (
+                      <p class="receta__datos">
+                        {r.tiempo && (
+                          <span>
+                            {t.recetas.tiempo}: {r.tiempo}
+                          </span>
+                        )}
+                        {r.porciones && (
+                          <span>
+                            {t.recetas.porciones}: {r.porciones}
+                          </span>
+                        )}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {r.resumen && <p class="receta__resumen">{r.resumen}</p>}
+                <details>
+                  <summary>
+                    <span>{t.recetas.verPasos}</span>
+                  </summary>
+                  <div class="receta__detalle">
+                    <h4>{t.recetas.ingredientes}</h4>
+                    <ul>
+                      {r.ingredientes.map((i) => (
+                        <li>{i}</li>
+                      ))}
+                    </ul>
+                    <h4>{t.recetas.pasos}</h4>
+                    <ol>
+                      {r.pasos.map((p) => (
+                        <li>{p}</li>
+                      ))}
+                    </ol>
+                  </div>
+                </details>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .coccion {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    max-width: 52rem;
+    padding: var(--esp-2);
+    margin-bottom: var(--esp-3);
+    border-radius: var(--radio);
+    background: var(--c-aviso-fondo);
+    color: var(--c-aviso-texto);
+    border: 2px solid var(--c-mostaza);
+  }
+  .coccion strong {
+    min-width: 0;
+  }
+  .coccion :global(svg) {
+    flex: none;
+    margin-top: 0.125rem;
+  }
+  .recetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--esp-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .receta {
+    height: 100%;
+  }
+  .receta__cabeza {
+    display: flex;
+    flex-wrap: wrap; /* con el texto muy agrandado, la foto pasa arriba del título */
+    gap: 0.875rem;
+    align-items: center;
+  }
+  .receta__cabeza > div:last-child {
+    flex: 1 1 9rem;
+    min-width: 0;
+  }
+  .receta__foto {
+    flex: 0 1 6.5rem;
+    aspect-ratio: 1;
+    border-radius: var(--radio-chico);
+    overflow: hidden;
+    background: var(--c-rosa);
+  }
+  .receta__foto :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+  }
+  .receta h3 {
+    margin-bottom: 0.25rem;
+  }
+  .receta__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: 0;
+    color: var(--c-texto-suave);
+  }
+  .receta__resumen {
+    margin: 0.75rem 0 0;
+  }
+  details {
+    margin-top: 0.75rem;
+    border-top: 1px dashed var(--c-borde);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--alto-boton);
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--c-primario-oscuro);
+  }
+  summary > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  summary::marker {
+    color: var(--c-primario);
+  }
+  h4 {
+    font-family: var(--f-titulos);
+    font-size: 1.125rem;
+    margin: 0.5rem 0;
+  }
+  .receta__detalle ul,
+  .receta__detalle ol {
+    padding-left: 1.5rem;
+  }
+  .receta__detalle li + li {
+    margin-top: 0.25rem;
+  }
+</style>

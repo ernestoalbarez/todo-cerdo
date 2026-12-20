@@ -7,8 +7,9 @@ import type { Producto } from '../../lib/esquemas';
 interface Props {
   productos: Producto[];
   nivel?: 2 | 3;
+  compacta?: boolean;
 }
-const { productos, nivel = 3 } = Astro.props;
+const { productos, nivel = 3, compacta = false } = Astro.props;
 ---
 
 {
@@ -18,7 +19,7 @@ const { productos, nivel = 3 } = Astro.props;
     <ul class="grilla" role="list">
       {productos.map((p) => (
         <li>
-          <TarjetaProducto producto={p} nivel={nivel} />
+          <TarjetaProducto producto={p} nivel={nivel} compacta={compacta} />
         </li>
       ))}
     </ul>
