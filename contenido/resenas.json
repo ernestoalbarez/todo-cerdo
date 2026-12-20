@@ -1,0 +1,19 @@
+{
+  "lista": [
+    {
+      "nombre": "Cliente de ejemplo 1",
+      "texto": "Texto de ejemplo: acá va la opinión real de un cliente, con su permiso.",
+      "esEjemplo": true
+    },
+    {
+      "nombre": "Cliente de ejemplo 2",
+      "texto": "Texto de ejemplo: pedí por WhatsApp y me avisaron cuándo pasar a buscar.",
+      "esEjemplo": true
+    },
+    {
+      "nombre": "Cliente de ejemplo 3",
+      "texto": "Texto de ejemplo: reemplazá estas reseñas por opiniones reales antes de publicar.",
+      "esEjemplo": true
+    }
+  ]
+}

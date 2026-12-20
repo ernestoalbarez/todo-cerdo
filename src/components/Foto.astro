@@ -1,0 +1,66 @@
+---
+/**
+ * Muestra una foto de contenido/fotos. Si el archivo no existe, muestra un dibujo
+ * de reemplazo (nunca una imagen rota). Siempre con ancho y alto definidos.
+ * Las fotos .jpg/.png/.webp se optimizan (WebP en varios tamaños);
+ * los .svg se publican tal cual porque ya son livianos.
+ */
+import { Image } from 'astro:assets';
+import { cargarFoto } from '../lib/medios';
+
+interface Props {
+  ruta?: string;
+  alt: string;
+  /** Nombre del dibujo de reemplazo en src/placeholders (por ejemplo, la categoría). */
+  reemplazo?: string;
+  /** Anchos que se generan, en píxeles. */
+  anchos?: number[];
+  sizes?: string;
+  /** true solo para imágenes de la primera pantalla. */
+  prioritaria?: boolean;
+  class?: string;
+}
+
+const {
+  ruta,
+  alt,
+  reemplazo,
+  anchos = [360, 560, 800],
+  sizes = '(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 100vw',
+  prioritaria = false,
+  class: clase,
+} = Astro.props;
+
+const { imagen, esReemplazo } = await cargarFoto(ruta, reemplazo);
+const textoAlt = esReemplazo ? `${alt} (foto no disponible)` : alt;
+const carga = prioritaria ? 'eager' : 'lazy';
+---
+
+{
+  imagen.format === 'svg' ? (
+    <img
+      src={imagen.src}
+      alt={textoAlt}
+      width={imagen.width}
+      height={imagen.height}
+      loading={carga}
+      fetchpriority={prioritaria ? 'high' : undefined}
+      decoding="async"
+      class={clase}
+      data-reemplazo={esReemplazo ? '' : undefined}
+    />
+  ) : (
+    <Image
+      src={imagen}
+      alt={textoAlt}
+      widths={anchos.filter((a) => a <= imagen.width).concat(imagen.width < anchos[0]! ? [imagen.width] : [])}
+      sizes={sizes}
+      format="webp"
+      quality={78}
+      loading={carga}
+      fetchpriority={prioritaria ? 'high' : undefined}
+      decoding="async"
+      class={clase}
+    />
+  )
+}

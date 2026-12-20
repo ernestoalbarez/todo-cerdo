@@ -1,0 +1,228 @@
+/* ==========================================================
+   Todo Cerdo — estilos globales
+   Primero celular (360 px). Cambios en 48rem (768 px) y 64rem (1024 px).
+   ========================================================== */
+
+@import '@fontsource-variable/bitter/wght.css';
+
+:root {
+  /* Paleta */
+  --c-fondo: #fbf5ec;
+  --c-superficie: #ffffff;
+  --c-texto: #2b1d16;
+  --c-texto-suave: #5e4a3e;
+  --c-primario: #9e2b25;
+  --c-primario-oscuro: #7f1f1a;
+  --c-rosa: #f6d9cf;
+  --c-rosa-suave: #fbeae4;
+  --c-mostaza: #d9a441;
+  --c-whatsapp: #1e7a3c;
+  --c-whatsapp-oscuro: #17612f;
+  --c-aviso-fondo: #fff1b8;
+  --c-aviso-texto: #4a3200;
+  --c-borde: #e6d8c6;
+  --c-foco: #1f4fa8;
+
+  /* Tipografía */
+  --f-titulos: 'Bitter Variable', Georgia, 'Times New Roman', serif;
+  --f-texto: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --t-base: 1.125rem; /* 18 px */
+  --t-chico: 1.0625rem; /* 17 px, solo para datos secundarios */
+  --t-h1: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  --t-h2: clamp(1.625rem, 1.3rem + 1.6vw, 2.25rem);
+  --t-h3: 1.3125rem;
+
+  /* Espacios y formas */
+  --esp-1: 0.5rem;
+  --esp-2: 1rem;
+  --esp-3: 1.5rem;
+  --esp-4: 2rem;
+  --esp-5: 3rem;
+  --esp-6: 4.5rem;
+  --ancho-max: 72rem;
+  --radio: 0.75rem;
+  --radio-chico: 0.5rem;
+  --sombra: 0 1px 2px rgb(43 29 22 / 0.06), 0 4px 14px rgb(43 29 22 / 0.07);
+  --alto-boton: 3rem; /* 48 px */
+  --alto-barra-whatsapp: 4.5rem;
+}
+
+/* ---------- Reset mínimo ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--esp-2);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--c-fondo);
+  color: var(--c-texto);
+  font-family: var(--f-texto);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulos);
+  line-height: 1.15;
+  margin: 0 0 var(--esp-2);
+  text-wrap: balance;
+  font-weight: 750;
+}
+h1 { font-size: var(--t-h1); }
+h2 { font-size: var(--t-h2); color: var(--c-primario-oscuro); }
+h3 { font-size: var(--t-h3); }
+
+p,
+ul,
+ol {
+  margin: 0 0 var(--esp-2);
+}
+
+a {
+  color: var(--c-primario);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--c-primario-oscuro);
+}
+
+/* ---------- Foco visible ---------- */
+:focus-visible {
+  outline: 3px solid var(--c-foco);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- Utilidades ---------- */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--esp-2);
+}
+@media (min-width: 48rem) {
+  .contenedor { padding-inline: var(--esp-4); }
+}
+
+.solo-lectores {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar-contenido {
+  position: absolute;
+  left: var(--esp-2);
+  top: -10rem;
+  z-index: 100;
+  background: var(--c-texto);
+  color: #fff;
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--radio-chico);
+  font-weight: 700;
+}
+.saltar-contenido:focus {
+  top: var(--esp-1);
+  color: #fff;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: var(--alto-boton);
+  padding: 0.625rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.boton svg {
+  width: 1.375em;
+  height: 1.375em;
+  flex: none;
+}
+.boton--whatsapp {
+  background: var(--c-whatsapp);
+  color: #fff;
+}
+.boton--whatsapp:hover {
+  background: var(--c-whatsapp-oscuro);
+  color: #fff;
+}
+.boton--primario {
+  background: var(--c-primario);
+  color: #fff;
+}
+.boton--primario:hover {
+  background: var(--c-primario-oscuro);
+  color: #fff;
+}
+.boton--secundario {
+  background: transparent;
+  color: var(--c-primario-oscuro);
+  border-color: currentColor;
+}
+.boton--secundario:hover {
+  background: var(--c-rosa-suave);
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+  padding-block: var(--esp-5);
+}
+.seccion--rosa {
+  background: var(--c-rosa-suave);
+}
+@media (min-width: 48rem) {
+  .seccion { padding-block: var(--esp-6); }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

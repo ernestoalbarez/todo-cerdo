@@ -1,0 +1,139 @@
+{
+  "categorias": [
+    { "id": "cortes-frescos", "nombre": "Cortes frescos" },
+    { "id": "para-la-parrilla", "nombre": "Para la parrilla" },
+    { "id": "elaborados", "nombre": "Elaborados" },
+    { "id": "fiambres", "nombre": "Fiambres" }
+  ],
+  "productos": [
+    {
+      "id": "bondiola",
+      "nombre": "Bondiola",
+      "descripcion": "Corte jugoso y tierno. Ideal al horno, a la parrilla o desmechada.",
+      "categoria": "cortes-frescos",
+      "precio": 12900,
+      "unidad": "kg",
+      "imagen": "productos/bondiola.svg",
+      "textoAlternativo": "Ilustración de una bondiola de cerdo atada sobre una tabla",
+      "disponible": true,
+      "destacado": true,
+      "esEjemplo": true
+    },
+    {
+      "id": "carre",
+      "nombre": "Carré",
+      "descripcion": "Costeletas con hueso, magras y sabrosas. Para la plancha o la parrilla.",
+      "categoria": "cortes-frescos",
+      "precio": 11500,
+      "unidad": "kg",
+      "imagen": "productos/carre.svg",
+      "textoAlternativo": "Ilustración de una costeleta de carré de cerdo con hueso",
+      "disponible": true,
+      "destacado": true,
+      "esEjemplo": true
+    },
+    {
+      "id": "solomillo",
+      "nombre": "Solomillo",
+      "descripcion": "El corte más tierno del cerdo. Rinde mucho y se cocina rápido.",
+      "categoria": "cortes-frescos",
+      "unidad": "kg",
+      "imagen": "productos/solomillo.svg",
+      "textoAlternativo": "Ilustración de un solomillo de cerdo entero",
+      "disponible": true,
+      "destacado": true,
+      "esEjemplo": true
+    },
+    {
+      "id": "matambrito",
+      "nombre": "Matambrito",
+      "descripcion": "Un clásico de la parrilla. Queda tierno con limón o a la pizza.",
+      "categoria": "para-la-parrilla",
+      "precio": 13800,
+      "unidad": "kg",
+      "imagen": "productos/matambrito.svg",
+      "textoAlternativo": "Ilustración de un matambrito de cerdo abierto",
+      "disponible": true,
+      "destacado": true,
+      "esEjemplo": true
+    },
+    {
+      "id": "pechito",
+      "nombre": "Pechito",
+      "descripcion": "Costillitas con carne y grasa justa. Para cocinar despacio a la parrilla.",
+      "categoria": "para-la-parrilla",
+      "precio": 9900,
+      "unidad": "kg",
+      "imagen": "productos/pechito.svg",
+      "textoAlternativo": "Ilustración de un pechito de cerdo con costillas",
+      "disponible": true,
+      "destacado": true,
+      "esEjemplo": true
+    },
+    {
+      "id": "chorizo",
+      "nombre": "Chorizo puro cerdo",
+      "descripcion": "Chorizos frescos de elaboración propia.",
+      "categoria": "para-la-parrilla",
+      "precio": 8700,
+      "unidad": "kg",
+      "imagen": "productos/chorizo.svg",
+      "textoAlternativo": "Ilustración de una ristra de chorizos frescos",
+      "disponible": true,
+      "destacado": true,
+      "esEjemplo": true
+    },
+    {
+      "id": "milanesas",
+      "nombre": "Milanesas de cerdo",
+      "descripcion": "Listas para freír o hacer al horno. Rebozadas con pan rallado y huevo.",
+      "categoria": "elaborados",
+      "precio": 10500,
+      "unidad": "kg",
+      "imagen": "productos/milanesas.svg",
+      "textoAlternativo": "Ilustración de milanesas de cerdo con una rodaja de limón",
+      "disponible": true,
+      "destacado": true,
+      "esEjemplo": true
+    },
+    {
+      "id": "hamburguesas",
+      "nombre": "Hamburguesas de cerdo",
+      "descripcion": "Caja de 4 unidades, sin conservantes. Caso de prueba: su foto no existe a propósito.",
+      "categoria": "elaborados",
+      "precio": 6200,
+      "unidad": "pack",
+      "imagen": "productos/hamburguesas.jpg",
+      "textoAlternativo": "Hamburguesas de cerdo crudas",
+      "disponible": true,
+      "destacado": false,
+      "esEjemplo": true
+    },
+    {
+      "id": "jamon-cocido",
+      "nombre": "Jamón cocido",
+      "descripcion": "Feteado en el momento, del grosor que quieras.",
+      "categoria": "fiambres",
+      "precio": 16900,
+      "unidad": "kg",
+      "imagen": "productos/jamon-cocido.svg",
+      "textoAlternativo": "Ilustración de fetas de jamón cocido",
+      "disponible": true,
+      "destacado": false,
+      "esEjemplo": true
+    },
+    {
+      "id": "panceta",
+      "nombre": "Panceta ahumada",
+      "descripcion": "Para picadas, pastas o para darle sabor a cualquier guiso.",
+      "categoria": "fiambres",
+      "precio": 14500,
+      "unidad": "kg",
+      "imagen": "productos/panceta.svg",
+      "textoAlternativo": "Ilustración de un trozo de panceta ahumada",
+      "disponible": false,
+      "destacado": false,
+      "esEjemplo": true
+    }
+  ]
+}

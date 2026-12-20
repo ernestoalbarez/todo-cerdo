@@ -1,0 +1,29 @@
+{
+  "lista": [
+    {
+      "pregunta": "¿Cómo hago un pedido?",
+      "respuesta": "Tocá «Pedir» en el producto que quieras o el botón «Pedir por WhatsApp». Se abre un chat con el mensaje listo: solo tenés que mandarlo.",
+      "esEjemplo": true
+    },
+    {
+      "pregunta": "¿Los precios están actualizados?",
+      "respuesta": "Son precios de referencia. Te confirmamos el total por WhatsApp antes de preparar el pedido.",
+      "esEjemplo": true
+    },
+    {
+      "pregunta": "¿Puedo pedir un corte especial?",
+      "respuesta": "Sí. Escribinos qué necesitás y te decimos si lo tenemos.",
+      "esEjemplo": true
+    },
+    {
+      "pregunta": "¿Hacen envíos?",
+      "respuesta": "Sí, a las zonas que figuran en «Entrega». También podés retirar en el local.",
+      "esEjemplo": true
+    },
+    {
+      "pregunta": "¿Cómo sé que el cerdo está bien cocido?",
+      "respuesta": "Usá un termómetro de cocina: el centro de la pieza tiene que llegar a 71 °C. El color de la carne no alcanza para saberlo.",
+      "esEjemplo": true
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "avisoCoccion": "El cerdo se cocina siempre completamente: el centro de la pieza tiene que llegar a 71 °C, medido con un termómetro de cocina. El color de la carne no alcanza para saber si está lista.",
+  "lista": [
+    {
+      "titulo": "Bondiola al horno con papas",
+      "resumen": "Una bondiola entera, dorada por fuera y tierna por dentro.",
+      "tiempo": "2 h 30 min",
+      "porciones": "6 porciones",
+      "ingredientes": [
+        "1,5 kg de bondiola",
+        "1 kg de papas",
+        "2 cebollas",
+        "1 cabeza de ajo",
+        "Sal, pimienta y romero",
+        "1 vaso de agua o caldo"
+      ],
+      "pasos": [
+        "Prendé el horno a 180 °C.",
+        "Salpimentá la bondiola y ponela en una fuente con las cebollas, el ajo y el agua.",
+        "Tapá con papel de aluminio y cociná 1 hora y media.",
+        "Destapá, sumá las papas y cociná 45 minutos más, dándola vuelta a mitad de camino.",
+        "Antes de sacarla, medí con un termómetro en la parte más gruesa: tiene que marcar 71 °C o más. Si no llega, seguí cocinando y volvé a medir."
+      ],
+      "imagen": "recetas/bondiola-al-horno.svg",
+      "textoAlternativo": "Ilustración de una bondiola al horno en una fuente con papas",
+      "esEjemplo": true
+    },
+    {
+      "titulo": "Matambrito a la pizza",
+      "resumen": "El clásico de la parrilla, con salsa y queso.",
+      "tiempo": "1 h 15 min",
+      "porciones": "4 porciones",
+      "ingredientes": [
+        "1 matambrito de cerdo (1 a 1,2 kg)",
+        "Sal y pimienta",
+        "1 taza de salsa de tomate",
+        "250 g de mozzarella",
+        "Orégano"
+      ],
+      "pasos": [
+        "Salpimentá el matambrito y ponelo a fuego medio, primero del lado de la grasa.",
+        "Cociná unos 40 minutos y dalo vuelta.",
+        "Cociná del otro lado unos 20 minutos y medí con un termómetro en la parte más gruesa: tiene que marcar 71 °C o más.",
+        "Recién ahí poné la salsa, la mozzarella y el orégano, y dejá hasta que se derrita el queso."
+      ],
+      "imagen": "recetas/matambrito-a-la-pizza.svg",
+      "textoAlternativo": "Ilustración de un matambrito a la pizza con queso derretido",
+      "esEjemplo": true
+    }
+  ]
+}

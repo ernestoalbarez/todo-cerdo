@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import AvisoMuestra from '../components/AvisoMuestra.astro';
+import { negocio, datosDeEjemplo } from '../lib/contenido';
+
+interface Props {
+  /** Título de la página. Si no se pasa, se usa el nombre del negocio. */
+  titulo?: string;
+  descripcion?: string;
+}
+
+const { titulo, descripcion = negocio.textos.descripcion } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${negocio.nombre}` : negocio.nombre;
+const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    {datosDeEjemplo.hay && <meta name="robots" content="noindex, nofollow" />}
+    {urlCanonica && <link rel="canonical" href={urlCanonica} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#9e2b25" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    {urlCanonica && <meta property="og:url" content={urlCanonica} />}
+  </head>
+  <body>
+    <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
+    {datosDeEjemplo.hay && <AvisoMuestra />}
+    <slot name="encabezado" />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="pie" />
+  </body>
+</html>

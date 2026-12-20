@@ -1,0 +1,123 @@
+{
+  "nombre": "Todo Cerdo",
+
+  "sitio": {
+    "esEjemplo": true,
+    "url": "https://todocerdo.example"
+  },
+
+  "contacto": {
+    "esEjemplo": true,
+    "whatsapp": "5491100000000",
+    "telefono": "11 0000-0000",
+    "mensajeInicial": "Hola, quiero hacer un pedido.",
+    "mensajeProducto": "Hola, quiero pedir {producto}"
+  },
+
+  "direccion": {
+    "esEjemplo": true,
+    "calle": "Calle de ejemplo 123",
+    "localidad": "Localidad de ejemplo",
+    "provincia": "Buenos Aires",
+    "referencia": "A media cuadra de la plaza (dato de ejemplo).",
+    "enlaceMapa": ""
+  },
+
+  "horarios": {
+    "esEjemplo": true,
+    "lista": [
+      { "dias": "Lunes a viernes", "horas": "8 a 13 h y 17 a 20:30 h" },
+      { "dias": "Sábados", "horas": "8 a 14 h" },
+      { "dias": "Domingos y feriados", "horas": "Cerrado" }
+    ],
+    "nota": ""
+  },
+
+  "entrega": {
+    "esEjemplo": true,
+    "retiroEnLocal": true,
+    "envioADomicilio": true,
+    "zonas": ["Barrio de ejemplo 1", "Barrio de ejemplo 2", "Barrio de ejemplo 3"],
+    "condiciones": [
+      "Pedidos hasta las 12 h, entrega en el día.",
+      "Envío sin cargo en compras desde $ 30.000.",
+      "Te confirmamos el total y el horario por WhatsApp antes de salir."
+    ],
+    "formasDePago": ["Efectivo", "Transferencia", "Mercado Pago"]
+  },
+
+  "redes": {
+    "esEjemplo": true,
+    "lista": [
+      { "nombre": "Instagram", "usuario": "@usuario_de_ejemplo", "url": "https://www.instagram.com/usuario_de_ejemplo" },
+      { "nombre": "Facebook", "usuario": "Todo Cerdo (ejemplo)", "url": "https://www.facebook.com/usuario_de_ejemplo" }
+    ]
+  },
+
+  "textos": {
+    "esEjemplo": true,
+    "descripcion": "Carnicería de cerdo: cortes frescos, todo para la parrilla, elaborados y fiambres. Pedí por WhatsApp y retirá o recibí en tu casa.",
+    "inicio": {
+      "titulo": "Carne de cerdo fresca, cerca de tu casa",
+      "bajada": "Cortes frescos, todo para la parrilla, milanesas y fiambres. Elegí lo que querés y pedilo por WhatsApp."
+    },
+    "botones": {
+      "pedirWhatsapp": "Pedir por WhatsApp",
+      "pedirProducto": "Pedir",
+      "verProductos": "Ver productos",
+      "verTodos": "Ver todos los productos"
+    },
+    "productos": {
+      "tituloDestacados": "Lo más pedido",
+      "tituloCatalogo": "Nuestros productos",
+      "bajadaCatalogo": "Tocá una categoría para ver solo esos productos.",
+      "todas": "Todos",
+      "consultarPrecio": "Consultar precio",
+      "sinStock": "Sin stock por ahora",
+      "catalogoVacio": "Estamos actualizando la lista de productos. Escribinos y te contamos qué hay hoy."
+    },
+    "comoPedir": {
+      "titulo": "Cómo pedir",
+      "pasos": [
+        { "titulo": "Elegí", "texto": "Mirá los productos y elegí lo que querés." },
+        { "titulo": "Escribinos", "texto": "Tocá «Pedir» y mandanos el mensaje por WhatsApp." },
+        { "titulo": "Retirá o recibí", "texto": "Te confirmamos el total y coordinamos la entrega." }
+      ]
+    },
+    "entrega": {
+      "titulo": "Entrega y retiro",
+      "retiro": "Retiro en el local",
+      "envio": "Envío a domicilio",
+      "zonas": "Zonas de envío",
+      "condiciones": "Condiciones",
+      "pagos": "Formas de pago"
+    },
+    "contacto": {
+      "titulo": "Contacto",
+      "direccion": "Dirección",
+      "horarios": "Horarios",
+      "telefono": "Teléfono",
+      "redes": "Redes",
+      "verMapa": "Ver en el mapa"
+    },
+    "menu": {
+      "productos": "Productos",
+      "comoPedir": "Cómo pedir",
+      "entrega": "Entrega",
+      "contacto": "Contacto",
+      "resenas": "Opiniones",
+      "recetas": "Recetas",
+      "preguntasFrecuentes": "Preguntas",
+      "promociones": "Promos",
+      "galeria": "Fotos"
+    },
+    "secciones": {
+      "resenas": "Lo que dicen nuestros clientes",
+      "galeria": "Fotos del local",
+      "promociones": "Promociones",
+      "recetas": "Ideas para cocinar",
+      "preguntasFrecuentes": "Preguntas frecuentes"
+    },
+    "avisoNumeroEjemplo": "Este botón todavía no está conectado: el número de WhatsApp es de ejemplo. Cuando el negocio cargue su número real, el botón va a abrir el chat."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "lista": [
+    {
+      "tipo": "foto",
+      "archivo": "galeria/mostrador.svg",
+      "textoAlternativo": "Ilustración del mostrador de la carnicería con la vitrina",
+      "pie": "El mostrador (imagen de ejemplo).",
+      "esEjemplo": true
+    },
+    {
+      "tipo": "foto",
+      "archivo": "galeria/vitrina.svg",
+      "textoAlternativo": "Ilustración de una vitrina con cortes de cerdo",
+      "pie": "La vitrina del día (imagen de ejemplo).",
+      "esEjemplo": true
+    },
+    {
+      "tipo": "foto",
+      "archivo": "galeria/parrilla.svg",
+      "textoAlternativo": "Ilustración de una parrilla con chorizos y matambrito",
+      "pie": "Para el asado del domingo (imagen de ejemplo).",
+      "esEjemplo": true
+    },
+    {
+      "tipo": "foto",
+      "archivo": "galeria/fiambres.svg",
+      "textoAlternativo": "Ilustración de una tabla de fiambres",
+      "pie": "Fiambres feteados en el momento (imagen de ejemplo).",
+      "esEjemplo": true
+    }
+  ]
+}
