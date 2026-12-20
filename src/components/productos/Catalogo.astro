@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import FiltroCategorias from './FiltroCategorias.astro';
 import GrillaProductos from './GrillaProductos.astro';
 import { negocio, productos, categorias } from '../../lib/contenido';
+import { completar } from '../../lib/formato';
 
 interface Props {
   /** id de la categoría, o undefined para ver todos. */
@@ -15,9 +16,17 @@ const conProductos = categorias.filter((c) => productos.some((p) => p.categoria 
 const nombreCategoria = categorias.find((c) => c.id === categoria)?.nombre;
 const lista = categoria ? productos.filter((p) => p.categoria === categoria) : productos;
 const titulo = nombreCategoria ?? t.tituloCatalogo;
+const paginas = negocio.textos.paginas;
+const descripcion = nombreCategoria
+  ? completar(paginas.categoria.descripcion, {
+      categoria: nombreCategoria,
+      productos: lista.map((p) => p.nombre).join(', '),
+    })
+  : paginas.productos.descripcion;
+const tituloPestana = nombreCategoria ?? paginas.productos.titulo;
 ---
 
-<Base titulo={titulo}>
+<Base titulo={tituloPestana} descripcion={descripcion}>
   <section class="seccion catalogo" aria-labelledby="catalogo-titulo">
     <div class="contenedor">
       <div class="seccion__cabecera">

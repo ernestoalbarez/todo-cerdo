@@ -1,8 +1,9 @@
 ---
 /**
- * Contacto: dirección (con enlace "Cómo llegar"), horarios, teléfono y redes.
- * Mientras un bloque sea de ejemplo, sus datos se muestran como texto con la marca
- * "Dato de ejemplo": no llaman, no abren redes ni llevan a una dirección.
+ * Contacto en una sola tarjeta con filas: dirección, horarios, WhatsApp y teléfono, redes.
+ * Cada fila de ejemplo lleva su marca "Dato de ejemplo" y sus datos se muestran como texto:
+ * no llaman, no abren redes ni llevan a una dirección. Con datos confirmados funcionan como enlaces.
+ * Sin calle ni enlaceMapa no hay "Cómo llegar": se ofrece consultar la dirección por WhatsApp.
  */
 import Icono from './Icono.astro';
 import MarcaEjemplo from './MarcaEjemplo.astro';
@@ -14,6 +15,7 @@ const { direccion: dir, horarios, contacto, redes } = negocio;
 const t = negocio.textos.contacto;
 const telefonoEjemplo = contacto.esEjemplo === true || numeroWhatsappEsEjemplo;
 const lineaLocalidad = [dir.localidad, dir.provincia].filter(Boolean).join(', ');
+const mapa = dir.esEjemplo ? null : enlaceMapa(dir);
 ---
 
 <section id={ANCLAS.contacto} class="seccion seccion--rosa" aria-labelledby="contacto-titulo">
@@ -22,134 +24,170 @@ const lineaLocalidad = [dir.localidad, dir.provincia].filter(Boolean).join(', ')
       <h2 id="contacto-titulo">{t.titulo}</h2>
     </div>
 
-    <div class="contacto">
-      <div class="tarjeta-info">
-        <h3>{t.direccion} {dir.esEjemplo && <MarcaEjemplo />}</h3>
-        <address>
-          {dir.calle}<br />
-          {lineaLocalidad}
-        </address>
-        {dir.referencia && <p class="suave">{dir.referencia}</p>}
-        {
-          !dir.esEjemplo && (
-            <a class="boton boton--secundario" href={enlaceMapa(dir)}>
-              <span>{t.comoLlegar}</span>
-              <Icono nombre="flecha" />
-            </a>
-          )
-        }
-      </div>
-
-      <div class="tarjeta-info">
-        <h3>{t.horarios} {horarios.esEjemplo && <MarcaEjemplo />}</h3>
-        <dl class="horarios">
+    <dl class="tarjeta-info contacto">
+      <div class="fila">
+        <dt>{t.direccion} {dir.esEjemplo && <MarcaEjemplo />}</dt>
+        <dd>
+          <address>
+            {dir.calle && <span class="bloque">{dir.calle}</span>}
+            <span class="bloque">{lineaLocalidad}</span>
+          </address>
+          {dir.referencia && <p class="suave">{dir.referencia}</p>}
           {
-            horarios.lista.map((h) => (
-              <div>
-                <dt>{h.dias}</dt>
-                <dd>{h.horas}</dd>
-              </div>
-            ))
+            !dir.esEjemplo &&
+              (mapa ? (
+                <a class="enlace-accion" href={mapa}>
+                  <span>{t.comoLlegar}</span>
+                  <Icono nombre="flecha" />
+                </a>
+              ) : (
+                <BotonWhatsApp estilo="enlace" texto={t.consultarDireccion} mensaje={t.mensajeDireccion} />
+              ))
           }
-        </dl>
-        {horarios.nota && <p class="suave">{horarios.nota}</p>}
+        </dd>
       </div>
 
-      <div class="tarjeta-info">
-        <h3>{t.whatsapp} {telefonoEjemplo && <MarcaEjemplo />}</h3>
-        <BotonWhatsApp texto={negocio.textos.botones.pedirWhatsapp} mensaje={contacto.mensajeInicial} />
-        {
-          contacto.telefono && (
-            <p class="telefono">
-              <strong>{t.telefono}:</strong>{' '}
-              {telefonoEjemplo ? (
-                <span>{contacto.telefono}</span>
-              ) : (
-                <a href={enlaceTelefono(contacto.telefonoInternacional ?? '')}>{contacto.telefono}</a>
-              )}
-            </p>
-          )
-        }
+      <div class="fila">
+        <dt>{t.horarios} {horarios.esEjemplo && <MarcaEjemplo />}</dt>
+        <dd>
+          <ul class="horarios">
+            {
+              horarios.lista.map((h) => (
+                <li>
+                  <strong>{h.dias}:</strong> {h.horas}
+                </li>
+              ))
+            }
+          </ul>
+          {horarios.nota && <p class="suave">{horarios.nota}</p>}
+        </dd>
+      </div>
+
+      <div class="fila">
+        <dt>{t.whatsapp} {telefonoEjemplo && <MarcaEjemplo />}</dt>
+        <dd>
+          <BotonWhatsApp texto={negocio.textos.botones.pedirWhatsapp} mensaje={contacto.mensajeInicial} />
+          {
+            contacto.telefono && (
+              <p class="telefono">
+                {t.telefono}:{' '}
+                {telefonoEjemplo ? (
+                  <span>{contacto.telefono}</span>
+                ) : (
+                  <a class="enlace-accion" href={enlaceTelefono(contacto.telefonoInternacional ?? '')}>
+                    {contacto.telefono}
+                  </a>
+                )}
+              </p>
+            )
+          }
+        </dd>
       </div>
 
       {
         redes.lista.length > 0 && (
-          <div class="tarjeta-info">
-            <h3>
+          <div class="fila">
+            <dt>
               {t.redes} {redes.esEjemplo && <MarcaEjemplo />}
-            </h3>
-            <ul class="redes">
-              {redes.lista.map((r) => (
-                <li>
-                  {redes.esEjemplo ? (
-                    <span>
-                      <strong>{r.nombre}:</strong> {r.usuario ?? r.url}
-                    </span>
-                  ) : (
-                    <a href={r.url}>
-                      <strong>{r.nombre}</strong>
-                      {r.usuario && <span>: {r.usuario}</span>}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
+            </dt>
+            <dd>
+              <ul class="redes">
+                {redes.lista.map((r) => (
+                  <li>
+                    {redes.esEjemplo ? (
+                      <span>
+                        <strong>{r.nombre}:</strong> {r.usuario ?? r.url}
+                      </span>
+                    ) : (
+                      <a class="enlace-accion" href={r.url}>
+                        <span>
+                          <strong>{r.nombre}</strong>
+                          {r.usuario ? `: ${r.usuario}` : ''}
+                        </span>
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
         )
       }
-    </div>
+    </dl>
   </div>
 </section>
 
 <style>
   .contacto {
+    max-width: 52rem;
+    margin: 0;
+    padding-block: var(--esp-2);
+  }
+  .fila {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: var(--esp-2);
+    gap: 0.25rem var(--esp-3);
+    padding-block: 0.75rem;
+    border-bottom: 1px dashed var(--c-borde);
+  }
+  .fila:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .fila:first-child {
+    padding-top: 0;
+  }
+  dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    font-weight: 750;
+    color: var(--c-primario-oscuro);
+  }
+  dt,
+  dd {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  dd {
+    margin: 0;
+    min-width: 0;
   }
   address {
     font-style: normal;
-    font-size: 1.1875rem;
-    margin-bottom: 0.75rem;
+  }
+  .bloque {
+    display: block;
   }
   .suave {
     color: var(--c-texto-suave);
-  }
-  .horarios {
-    margin: 0;
-  }
-  .horarios div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1rem;
-    padding-block: 0.5rem;
-    border-bottom: 1px dashed var(--c-borde);
-  }
-  .horarios div:last-child {
-    border-bottom: 0;
-  }
-  .horarios dt {
-    font-weight: 700;
-  }
-  .horarios dd {
-    margin: 0;
+    margin: 0.25rem 0 0;
   }
   .telefono {
-    margin: var(--esp-2) 0 0;
+    margin: 0.25rem 0 0;
   }
-  .telefono a,
-  .redes a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--alto-boton);
-  }
+  .horarios,
   .redes {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .redes li + li {
-    margin-top: 0.25rem;
+  .enlace-accion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: var(--alto-boton);
+    font-weight: 700;
+  }
+  .enlace-accion :global(svg) {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+  }
+  @media (min-width: 40rem) {
+    .fila {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      align-items: baseline;
+    }
   }
 </style>

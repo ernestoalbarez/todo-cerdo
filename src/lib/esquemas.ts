@@ -172,7 +172,8 @@ export const esquemaNegocio = z.strictObject({
   }),
   direccion: z.strictObject({
     esEjemplo,
-    calle: texto,
+    /** Calle y número. Opcional: si falta (y no hay enlaceMapa), se muestra "Consultanos la dirección exacta". */
+    calle: textoOpcional,
     localidad: texto,
     provincia: textoOpcional,
     referencia: textoOpcional,
@@ -250,6 +251,8 @@ export const esquemaNegocio = z.strictObject({
       redes: texto,
       whatsapp: texto,
       comoLlegar: texto,
+      consultarDireccion: texto,
+      mensajeDireccion: texto,
     }),
     menu: z.strictObject({
       productos: texto,
@@ -273,7 +276,27 @@ export const esquemaNegocio = z.strictObject({
     avisoMuestra: texto,
     marcaEjemplo: texto,
     resenas: z.strictObject({ etiquetaEjemplo: texto }),
-    recetas: z.strictObject({ verPasos: texto, ingredientes: texto, pasos: texto, tiempo: texto, porciones: texto }),
+    recetas: z.strictObject({
+      verPasos: texto,
+      ingredientes: texto,
+      pasos: texto,
+      tiempo: texto,
+      porciones: texto,
+      bajada: texto,
+      verTodas: texto,
+    }),
+    /** Título y descripción de cada página (pestaña del navegador, buscadores y vista previa al compartir). */
+    paginas: z.strictObject({
+      inicio: z.strictObject({ titulo: texto, descripcion: texto }),
+      productos: z.strictObject({ titulo: texto, descripcion: texto }),
+      categoria: z.strictObject({
+        descripcion: texto.refine((v) => v.includes('{categoria}'), {
+          message: 'Tiene que incluir {categoria}. Ejemplo: "{categoria}: {productos}. Pedilos por WhatsApp."',
+        }),
+      }),
+      recetas: z.strictObject({ titulo: texto, descripcion: texto }),
+      imagenCompartir: texto,
+    }),
     promociones: z.strictObject({
       pedir: texto,
       mensaje: texto.refine((v) => v.includes('{promocion}'), {

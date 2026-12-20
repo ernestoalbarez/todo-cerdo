@@ -1,18 +1,22 @@
 ---
-/** Recetas (hasta 2). El aviso de cocción (71 °C con termómetro) queda siempre visible; los pasos van plegados. */
+/**
+ * Contenido de la página /recetas/: todas las recetas. El aviso de cocción
+ * (71 °C con termómetro) queda siempre visible arriba; los pasos van plegados.
+ */
 import Foto from '../Foto.astro';
 import Icono from '../Icono.astro';
-import { negocio, recetas, ANCLAS } from '../../lib/contenido';
+import { negocio, recetas } from '../../lib/contenido';
 
 const t = negocio.textos;
 ---
 
 {
   recetas && (
-    <section id={ANCLAS.recetas} class="seccion seccion--rosa" aria-labelledby="recetas-titulo">
+    <section class="seccion recetas-pagina" aria-labelledby="recetas-titulo">
       <div class="contenedor">
         <div class="seccion__cabecera">
-          <h2 id="recetas-titulo">{t.secciones.recetas}</h2>
+          <h1 id="recetas-titulo">{t.secciones.recetas}</h1>
+          <p>{t.recetas.bajada}</p>
         </div>
         <p class="coccion" role="note">
           <Icono nombre="alerta" />
@@ -27,7 +31,7 @@ const t = negocio.textos;
                     <Foto ruta={r.imagen} alt={r.textoAlternativo ?? ''} anchos={[240, 400]} sizes="8rem" />
                   </div>
                   <div>
-                    <h3>{r.titulo}</h3>
+                    <h2 class="receta__titulo">{r.titulo}</h2>
                     {(r.tiempo || r.porciones) && (
                       <p class="receta__datos">
                         {r.tiempo && (
@@ -50,13 +54,13 @@ const t = negocio.textos;
                     <span>{t.recetas.verPasos}</span>
                   </summary>
                   <div class="receta__detalle">
-                    <h4>{t.recetas.ingredientes}</h4>
+                    <h3>{t.recetas.ingredientes}</h3>
                     <ul>
                       {r.ingredientes.map((i) => (
                         <li>{i}</li>
                       ))}
                     </ul>
-                    <h4>{t.recetas.pasos}</h4>
+                    <h3>{t.recetas.pasos}</h3>
                     <ol>
                       {r.pasos.map((p) => (
                         <li>{p}</li>
@@ -127,7 +131,15 @@ const t = negocio.textos;
     height: auto;
     object-fit: cover;
   }
-  .receta h3 {
+  .recetas-pagina {
+    padding-top: var(--esp-4);
+  }
+  .recetas-pagina h1 {
+    color: var(--c-primario-oscuro);
+  }
+  .receta__titulo {
+    font-size: var(--t-h3);
+    color: var(--c-texto);
     margin-bottom: 0.25rem;
   }
   .receta__datos {
@@ -160,7 +172,7 @@ const t = negocio.textos;
   summary::marker {
     color: var(--c-primario);
   }
-  h4 {
+  .receta__detalle h3 {
     font-family: var(--f-titulos);
     font-size: 1.125rem;
     margin: 0.5rem 0;

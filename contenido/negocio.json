@@ -8,20 +8,18 @@
   },
 
   "contacto": {
-    "esEjemplo": true,
-    "whatsapp": "5491100000000",
-    "telefono": "011 0000-0000",
-    "telefonoInternacional": "+541100000000",
+    "esEjemplo": false,
+    "whatsapp": "5493513140962",
+    "telefono": "351 314-0962",
+    "telefonoInternacional": "+5493513140962",
     "mensajeInicial": "Hola, quiero hacer un pedido.",
     "mensajeProducto": "Hola, quiero pedir {producto}"
   },
 
   "direccion": {
-    "esEjemplo": true,
-    "calle": "Calle de ejemplo 123",
-    "localidad": "Localidad de ejemplo",
-    "provincia": "Buenos Aires",
-    "referencia": "A media cuadra de la plaza (dato de ejemplo).",
+    "esEjemplo": false,
+    "localidad": "Villa Retiro",
+    "provincia": "Córdoba",
     "enlaceMapa": ""
   },
 
@@ -50,10 +48,9 @@
   },
 
   "redes": {
-    "esEjemplo": true,
+    "esEjemplo": false,
     "lista": [
-      { "nombre": "Instagram", "usuario": "@usuario_de_ejemplo", "url": "https://www.instagram.com/usuario_de_ejemplo" },
-      { "nombre": "Facebook", "usuario": "Todo Cerdo (ejemplo)", "url": "https://www.facebook.com/usuario_de_ejemplo" }
+      { "nombre": "Instagram", "usuario": "@kevinborrajo", "url": "https://www.instagram.com/kevinborrajo" }
     ]
   },
 
@@ -118,7 +115,9 @@
       "telefono": "Teléfono",
       "redes": "Redes",
       "whatsapp": "WhatsApp",
-      "comoLlegar": "Cómo llegar"
+      "comoLlegar": "Cómo llegar",
+      "consultarDireccion": "Consultanos la dirección exacta por WhatsApp",
+      "mensajeDireccion": "Hola, quiero consultar la dirección exacta del local."
     },
     "menu": {
       "productos": "Productos",
@@ -154,7 +153,27 @@
       "ingredientes": "Ingredientes",
       "pasos": "Paso a paso",
       "tiempo": "Tiempo",
-      "porciones": "Rinde"
+      "porciones": "Rinde",
+      "bajada": "Recetas simples con nuestros cortes, con los ingredientes y el paso a paso.",
+      "verTodas": "Ver las recetas"
+    },
+    "paginas": {
+      "inicio": {
+        "titulo": "Carnicería de cerdo",
+        "descripcion": "Carnicería de cerdo: cortes frescos, todo para la parrilla, elaborados y fiambres. Pedí por WhatsApp y retirá o recibí en tu casa."
+      },
+      "productos": {
+        "titulo": "Productos",
+        "descripcion": "Cortes frescos, para la parrilla, elaborados y fiambres de cerdo. Mirá los precios y pedí por WhatsApp."
+      },
+      "categoria": {
+        "descripcion": "{categoria}: {productos}. Pedilos por WhatsApp."
+      },
+      "recetas": {
+        "titulo": "Recetas",
+        "descripcion": "Recetas simples con cortes de cerdo, paso a paso. El cerdo se cocina hasta que el centro llegue a 71 °C."
+      },
+      "imagenCompartir": "Todo Cerdo: carnicería de cerdo. Pedidos por WhatsApp."
     },
     "promociones": {
       "pedir": "Pedir esta promo",

@@ -19,7 +19,12 @@ const derechos = completar(t.derechos, { anio: String(new Date().getFullYear()),
   .pie {
     background: var(--c-texto);
     color: #f3e9df;
-    padding-block: var(--esp-4);
+    padding-block: var(--esp-3);
+  }
+  @media (min-width: 48rem) {
+    .pie {
+      padding-block: var(--esp-4);
+    }
   }
   .pie__fila {
     display: flex;

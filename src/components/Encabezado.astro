@@ -9,6 +9,8 @@ const esActual = (href: string) => !href.includes('#') && ruta.startsWith(href);
 ---
 
 <header class="encabezado">
+  <!-- Franja "Sitio de muestra" (si hay datos de ejemplo): dentro del encabezado, a todo el ancho -->
+  <div class="encabezado__aviso"><slot /></div>
   <div class="contenedor encabezado__grilla">
     <a class="marca" href={base} aria-label={`${negocio.nombre} — ${negocio.textos.accesibilidad.inicio}`}>
       <svg class="marca__logo" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false">
@@ -45,7 +47,10 @@ const esActual = (href: string) => !href.includes('#') && ruta.startsWith(href);
   .encabezado {
     background: var(--c-superficie);
     border-bottom: 4px solid var(--c-primario);
-    padding-block: var(--esp-2) 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .encabezado__aviso {
+    margin-bottom: var(--esp-2);
   }
   .encabezado__grilla {
     display: grid;
@@ -121,7 +126,7 @@ const esActual = (href: string) => !href.includes('#') && ruta.startsWith(href);
 
   @media (min-width: 48rem) {
     .encabezado {
-      padding-block: var(--esp-2);
+      padding-bottom: var(--esp-2);
     }
     .encabezado__grilla {
       grid-template-columns: 1fr auto;

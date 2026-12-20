@@ -17,9 +17,10 @@ const { productos, nivel = 3, compacta = false } = Astro.props;
     <CatalogoVacio />
   ) : (
     <ul class="grilla" role="list">
-      {productos.map((p) => (
+      {productos.map((p, i) => (
         <li>
-          <TarjetaProducto producto={p} nivel={nivel} compacta={compacta} />
+          {/* En las páginas de catálogo (nivel 2) la primera foto es lo primero que se ve: se carga sin esperar. */}
+          <TarjetaProducto producto={p} nivel={nivel} compacta={compacta} prioritaria={nivel === 2 && i === 0} />
         </li>
       ))}
     </ul>

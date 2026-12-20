@@ -15,7 +15,8 @@ try {
 export default defineConfig({
   site: negocio?.sitio?.url || undefined,
   trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  // CSS incrustado en cada página: es chico y así no bloquea la primera vista con otra descarga.
+  build: { format: 'directory', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
   vite: {
     plugins: [pluginMedios()],

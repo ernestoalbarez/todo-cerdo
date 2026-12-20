@@ -11,7 +11,7 @@ const lista = (marcados.length > 0 ? marcados : productos.filter((p) => p.dispon
 const t = negocio.textos;
 ---
 
-<section id={ANCLAS.destacados} class="seccion" aria-labelledby="destacados-titulo">
+<section id={ANCLAS.destacados} class="seccion destacados" aria-labelledby="destacados-titulo">
   <div class="contenedor">
     <div class="seccion__cabecera">
       <h2 id="destacados-titulo">{t.productos.tituloDestacados}</h2>
@@ -29,3 +29,12 @@ const t = negocio.textos;
     }
   </div>
 </section>
+
+<style>
+  /* En el celular se muestran 4 destacados; en pantallas grandes, hasta 6. */
+  @media (max-width: 47.99rem) {
+    .destacados :global(.grilla > li:nth-child(n + 5)) {
+      display: none;
+    }
+  }
+</style>

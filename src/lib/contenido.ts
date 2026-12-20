@@ -197,7 +197,7 @@ export const LIMITES: Record<SeccionOpcional, number> = {
   resenas: 3,
   galeria: 4,
   promociones: 2,
-  recetas: 2,
+  recetas: Number.POSITIVE_INFINITY, // tienen su propia página: se publican todas
   preguntasFrecuentes: 5,
 };
 const NOMBRES_ELEMENTOS: Record<SeccionOpcional, [string, string]> = {
@@ -264,6 +264,16 @@ export const seccionVisible: Record<SeccionOpcional, boolean> = {
 };
 
 /** Anclas (id) de cada sección de la página de inicio. */
+/** Secciones opcionales que tienen página propia (las demás son un ancla del inicio). */
+export const PAGINAS_PROPIAS: Partial<Record<SeccionOpcional, string>> = { recetas: 'recetas' };
+
+/** Enlace a una sección opcional: su página propia o su ancla en el inicio. */
+export function hrefSeccion(clave: SeccionOpcional): string {
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const pagina = PAGINAS_PROPIAS[clave];
+  return pagina ? `${base}${pagina}/` : `${base}#${ANCLAS[clave]}`;
+}
+
 export const ANCLAS = {
   inicio: 'inicio',
   destacados: 'destacados',
@@ -293,7 +303,7 @@ export const menu: { texto: string; href: string }[] = [
   { texto: negocio.textos.menu.productos, href: `${base}productos/` },
   { texto: negocio.textos.menu.comoPedir, href: `${base}#${ANCLAS.comoPedir}` },
   { texto: negocio.textos.menu.entrega, href: `${base}#${ANCLAS.entrega}` },
-  ...(opcionalEnMenu ? [{ texto: negocio.textos.menu[opcionalEnMenu], href: `${base}#${ANCLAS[opcionalEnMenu]}` }] : []),
+  ...(opcionalEnMenu ? [{ texto: negocio.textos.menu[opcionalEnMenu], href: hrefSeccion(opcionalEnMenu) }] : []),
   { texto: negocio.textos.menu.contacto, href: `${base}#${ANCLAS.contacto}` },
 ];
 
@@ -336,6 +346,11 @@ export const datosDeEjemplo = { hay: pendientes.length > 0, pendientes };
 /** Las páginas no se indexan mientras haya datos de ejemplo o el sitio sea temporal. */
 export const noIndexar = datosDeEjemplo.hay || negocio.sitio.temporal;
 const pendientesPublicacion: string[] = [];
+if (!negocio.direccion.calle && !negocio.direccion.enlaceMapa) {
+  pendientesPublicacion.push(
+    'negocio.json → direccion: falta la dirección exacta (calle y número, o enlaceMapa). Mientras tanto se muestra "Consultanos la dirección exacta por WhatsApp" en lugar de "Cómo llegar".',
+  );
+}
 if (negocio.sitio.temporal) {
   pendientesPublicacion.push('negocio.json → sitio.temporal está en true: todas las páginas llevan noindex. Ponelo en false al pasar al dominio definitivo.');
 }
@@ -374,7 +389,7 @@ const reporte = [
         .join('\n')}`
     : '\n✅ No quedan datos de ejemplo publicados.',
   pendientesPublicacion.length > 0
-    ? `\n🌐 Antes de publicar en el dominio definitivo:\n${pendientesPublicacion.map((p) => `  • ${p}`).join('\n')}`
+    ? `\n🌐 Pendientes antes de publicar:\n${pendientesPublicacion.map((p) => `  • ${p}`).join('\n')}`
     : '',
 ].join('\n');
 if (g.__todoCerdoReporte !== reporte) {

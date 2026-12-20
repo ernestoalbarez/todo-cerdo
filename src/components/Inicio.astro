@@ -55,7 +55,7 @@ const servicios = [
 
 <style>
   .inicio {
-    padding-block: var(--esp-4) var(--esp-5);
+    padding-block: var(--esp-2) var(--esp-4);
     background:
       radial-gradient(circle at 12% 18%, var(--c-rosa) 0 0.35rem, transparent 0.4rem) 0 0 / 3.5rem 3.5rem,
       var(--c-rosa-suave);
@@ -79,7 +79,7 @@ const servicios = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-block: var(--esp-3);
+    margin-block: 1.25rem;
   }
   .inicio__acciones > :global(*) {
     flex: 1 1 14rem;
@@ -102,6 +102,11 @@ const servicios = [
     color: var(--c-whatsapp);
     flex: none;
   }
+  /* En el celular, ilustración más chica: el botón de WhatsApp queda a la vista sin desplazarse */
+  .inicio__imagen {
+    max-width: 12.5rem;
+    margin-inline: auto;
+  }
   .inicio__imagen :global(img) {
     width: 100%;
     border-radius: var(--radio);
@@ -109,6 +114,9 @@ const servicios = [
     box-shadow: var(--sombra);
   }
   @media (min-width: 48rem) {
+    .inicio__imagen {
+      max-width: none;
+    }
     .inicio {
       padding-block: var(--esp-5) var(--esp-6);
     }

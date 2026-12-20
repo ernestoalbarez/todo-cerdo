@@ -14,9 +14,11 @@ interface Props {
   nivel?: 2 | 3;
   /** En el celular: foto chica al lado del nombre (más baja). Se usa en los destacados del inicio. */
   compacta?: boolean;
+  /** true para la primera tarjeta de una página de catálogo (se carga sin esperar). */
+  prioritaria?: boolean;
 }
 
-const { producto: p, nivel = 3, compacta = false } = Astro.props;
+const { producto: p, nivel = 3, compacta = false, prioritaria = false } = Astro.props;
 const t = negocio.textos;
 const Titulo = `h${nivel}` as 'h2' | 'h3';
 const categoria = categorias.find((c) => c.id === p.categoria)?.nombre;
@@ -25,7 +27,7 @@ const tienePrecio = typeof p.precio === 'number';
 
 <article class:list={['producto', { 'producto--sin-stock': !p.disponible, 'producto--compacta': compacta }]}>
   <div class="producto__foto">
-    <Foto ruta={p.imagen} alt={p.textoAlternativo ?? ''} reemplazo={p.categoria} />
+    <Foto ruta={p.imagen} alt={p.textoAlternativo ?? ''} reemplazo={p.categoria} prioritaria={prioritaria} />
   </div>
   <div class="producto__cuerpo">
     <div class="producto__cabeza">

@@ -1,0 +1,19 @@
+---
+/**
+ * Páginas propias de secciones opcionales. Hoy: /recetas/.
+ * Solo se genera si la sección está encendida en secciones.json y tiene contenido.
+ */
+import Base from '../layouts/Base.astro';
+import Recetas from '../components/opcionales/Recetas.astro';
+import { negocio, recetas } from '../lib/contenido';
+
+export function getStaticPaths() {
+  return recetas ? [{ params: { pagina: 'recetas' } }] : [];
+}
+
+const p = negocio.textos.paginas.recetas;
+---
+
+<Base titulo={p.titulo} descripcion={p.descripcion}>
+  <Recetas />
+</Base>

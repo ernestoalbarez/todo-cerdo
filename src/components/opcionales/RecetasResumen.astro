@@ -1,0 +1,44 @@
+---
+/** Bloque breve de recetas en el inicio: título, una frase y el enlace a /recetas/. */
+import Icono from '../Icono.astro';
+import { negocio, recetas, ANCLAS, hrefSeccion } from '../../lib/contenido';
+
+const t = negocio.textos;
+---
+
+{
+  recetas && (
+    <section id={ANCLAS.recetas} class="seccion seccion--rosa" aria-labelledby="recetas-resumen-titulo">
+      <div class="contenedor resumen">
+        <div>
+          <h2 id="recetas-resumen-titulo">{t.secciones.recetas}</h2>
+          <p>{t.recetas.bajada}</p>
+        </div>
+        <a class="boton boton--primario boton--grande" href={hrefSeccion('recetas')}>
+          <span>{t.recetas.verTodas}</span>
+          <Icono nombre="flecha" />
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .resumen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-2) var(--esp-4);
+  }
+  .resumen > div {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+  h2 {
+    margin-bottom: 0.5rem;
+  }
+  p {
+    margin: 0;
+  }
+</style>

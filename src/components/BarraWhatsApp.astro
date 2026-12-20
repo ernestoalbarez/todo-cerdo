@@ -9,9 +9,9 @@ import BotonWhatsApp from './BotonWhatsApp.astro';
 import { negocio } from '../lib/contenido';
 ---
 
-<div class="barra-wa">
+<aside class="barra-wa" aria-label={negocio.textos.botones.pedirWhatsapp}>
   <BotonWhatsApp texto={negocio.textos.botones.pedirWhatsapp} mensaje={negocio.contacto.mensajeInicial} tamano="grande" />
-</div>
+</aside>
 
 <style>
   .barra-wa {
