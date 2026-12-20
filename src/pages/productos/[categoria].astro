@@ -1,0 +1,15 @@
+---
+/** Una página por categoría que tenga productos: /productos/<id-de-categoria>/ */
+import Catalogo from '../../components/productos/Catalogo.astro';
+import { productos, categorias } from '../../lib/contenido';
+
+export function getStaticPaths() {
+  return categorias
+    .filter((c) => productos.some((p) => p.categoria === c.id))
+    .map((c) => ({ params: { categoria: c.id } }));
+}
+
+const { categoria } = Astro.params;
+---
+
+<Catalogo categoria={categoria} />

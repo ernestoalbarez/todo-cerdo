@@ -1,35 +1,10 @@
 ---
-/* Página provisoria de la Fase 1: muestra que el contenido se lee y valida bien. */
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
-import { negocio, productos, categorias, menu, seccionVisible, datosDeEjemplo } from '../lib/contenido';
+import Inicio from '../components/Inicio.astro';
+import Destacados from '../components/productos/Destacados.astro';
 ---
 
 <Base>
-  <section class="seccion">
-    <div class="contenedor">
-      <h1>{negocio.nombre}</h1>
-      <p>{negocio.textos.descripcion}</p>
-      <p><strong>Página provisoria (Fase 1).</strong> El contenido se leyó y validó correctamente.</p>
-      <h2>Menú calculado</h2>
-      <ul>{menu.map((m) => <li><a href={m.href}>{m.texto}</a></li>)}</ul>
-      <h2>Secciones opcionales visibles</h2>
-      <ul>{Object.entries(seccionVisible).map(([k, v]) => <li>{k}: {v ? 'sí' : 'no'}</li>)}</ul>
-      <h2>Datos de ejemplo publicados ({datosDeEjemplo.pendientes.length})</h2>
-      <ul>{datosDeEjemplo.pendientes.map((p) => <li>{p}</li>)}</ul>
-      <h2>Productos ({productos.length})</h2>
-      <ul class="prueba">
-        {productos.map((p) => (
-          <li>
-            <Foto ruta={p.imagen} alt={p.textoAlternativo ?? p.nombre} reemplazo={p.categoria} />
-            {p.nombre} — {categorias.find((c) => c.id === p.categoria)?.nombre}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <Inicio />
+  <Destacados />
 </Base>
-
-<style>
-  .prueba { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; list-style: none; padding: 0; }
-</style>

@@ -1,0 +1,37 @@
+---
+/** Lista de tarjetas de productos. Si no hay productos, muestra el mensaje de catálogo vacío. */
+import TarjetaProducto from './TarjetaProducto.astro';
+import CatalogoVacio from './CatalogoVacio.astro';
+import type { Producto } from '../../lib/esquemas';
+
+interface Props {
+  productos: Producto[];
+  nivel?: 2 | 3;
+}
+const { productos, nivel = 3 } = Astro.props;
+---
+
+{
+  productos.length === 0 ? (
+    <CatalogoVacio />
+  ) : (
+    <ul class="grilla" role="list">
+      {productos.map((p) => (
+        <li>
+          <TarjetaProducto producto={p} nivel={nivel} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--esp-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

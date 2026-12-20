@@ -1,0 +1,17 @@
+---
+/** Íconos simples (siempre decorativos: van acompañados de texto). */
+interface Props {
+  nombre: 'chat' | 'flecha' | 'check' | 'alerta' | 'casa';
+  class?: string;
+}
+const { nombre, class: clase } = Astro.props;
+const trazos: Record<Props['nombre'], string> = {
+  chat: '<path d="M12 3C7 3 3 6.6 3 11c0 2 .8 3.8 2.2 5.2L4.5 21l4.4-1.9c1 .3 2 .5 3.1.5 5 0 9-3.6 9-8.1S17 3 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 9.5c.3 1.8 2.2 4 4.5 4.8.6.2 1.3-.1 1.6-.7l.3-.6-1.7-1-.7.7c-.9-.4-1.7-1.2-2.1-2.1l.7-.7-1-1.7-.6.3c-.6.3-1 .4-1 1Z" fill="currentColor"/>',
+  flecha: '<path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  alerta: '<path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.2" fill="currentColor"/>',
+  casa: '<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4v-8.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+};
+---
+
+<svg class={clase} viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" set:html={trazos[nombre]} />

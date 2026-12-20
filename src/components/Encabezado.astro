@@ -1,0 +1,146 @@
+---
+/** Encabezado: nombre del negocio, menú siempre visible (hasta 5 opciones) y, en pantallas grandes, botón de WhatsApp. */
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { negocio, menu } from '../lib/contenido';
+
+const base = import.meta.env.BASE_URL;
+const ruta = Astro.url.pathname.replace(/\/?$/, '/');
+const esActual = (href: string) => !href.includes('#') && ruta.startsWith(href);
+---
+
+<header class="encabezado">
+  <div class="contenedor encabezado__grilla">
+    <a class="marca" href={base} aria-label={`${negocio.nombre} — ${negocio.textos.accesibilidad.inicio}`}>
+      <svg class="marca__logo" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#9e2b25"></rect>
+        <g fill="#f6d9cf"><path d="M14 20 9 8l13 7z"></path><path d="M50 20l5-12-13 7z"></path><ellipse cx="32" cy="36" rx="22" ry="20"></ellipse></g>
+        <ellipse cx="32" cy="42" rx="10" ry="7.5" fill="#e9a99a"></ellipse>
+        <g fill="#7f1f1a"><ellipse cx="28.5" cy="42" rx="2" ry="3"></ellipse><ellipse cx="35.5" cy="42" rx="2" ry="3"></ellipse><circle cx="23" cy="30" r="2.6"></circle><circle cx="41" cy="30" r="2.6"></circle></g>
+      </svg>
+      <span class="marca__nombre">{negocio.nombre}</span>
+    </a>
+    <BotonWhatsApp
+      class="encabezado__wa"
+      texto={negocio.textos.botones.pedirWhatsapp}
+      mensaje={negocio.contacto.mensajeInicial}
+      tamano="chico"
+    />
+    <nav class="encabezado__menu" aria-label={negocio.textos.accesibilidad.menu}>
+    <ul class="menu">
+      {
+        menu.map((item) => (
+          <li>
+            <a href={item.href} aria-current={esActual(item.href) ? 'page' : undefined}>
+              {item.texto}
+            </a>
+          </li>
+        ))
+      }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    background: var(--c-superficie);
+    border-bottom: 4px solid var(--c-primario);
+    padding-block: var(--esp-2) 0.75rem;
+  }
+  .encabezado__grilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'marca' 'menu';
+    align-items: center;
+    gap: 0.75rem var(--esp-2);
+  }
+  .marca {
+    grid-area: marca;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: var(--alto-boton);
+    color: var(--c-texto);
+    text-decoration: none;
+  }
+  .marca__logo {
+    flex: none;
+  }
+  .marca__nombre {
+    font-family: var(--f-titulos);
+    font-weight: 800;
+    font-size: 1.625rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--c-primario-oscuro);
+  }
+  /* :global porque la clase se pasa al componente BotonWhatsApp */
+  .encabezado__grilla > :global(.encabezado__wa) {
+    grid-area: wa;
+    display: none;
+  }
+  .encabezado__menu {
+    grid-area: menu;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu li {
+    flex: 1 1 auto;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--alto-boton);
+    padding: 0.5rem 0.875rem;
+    border: 2px solid var(--c-borde);
+    border-radius: 999px;
+    background: var(--c-fondo);
+    color: var(--c-texto);
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .menu a:hover {
+    border-color: var(--c-primario);
+    color: var(--c-primario-oscuro);
+  }
+  .menu a[aria-current='page'] {
+    background: var(--c-primario);
+    border-color: var(--c-primario);
+    color: #fff;
+  }
+
+  @media (min-width: 48rem) {
+    .encabezado {
+      padding-block: var(--esp-2);
+    }
+    .encabezado__grilla {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: 'marca wa' 'menu menu';
+    }
+    .encabezado__grilla > :global(.encabezado__wa) {
+      display: inline-flex;
+    }
+    .menu li {
+      flex: 0 0 auto;
+    }
+  }
+  @media (min-width: 70rem) {
+    .encabezado__grilla {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'marca menu wa';
+    }
+    .menu {
+      justify-content: center;
+    }
+  }
+</style>

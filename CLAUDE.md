@@ -18,6 +18,9 @@ Sitio de la carnicería "Todo Cerdo" (Kevin Borrajo). Astro 7 + TypeScript + CSS
 - `src/components/`, `src/layouts/Base.astro`, `src/styles/global.css`.
 
 ## Reglas
+- **Git: nunca ejecutar `git add`, `git commit`, `git push` ni otro comando que modifique el repositorio, ni proponerlo.** Solo `git status` y `git diff`. Los commits los hace la persona. Antes de borrar o reescribir por completo un archivo ya aprobado, avisar.
+- Sitio 100 % estático: `npm run build` deja todo en `dist/` (se sube a mano a Netlify). Sin CLI ni adaptador de Netlify. Encabezados en `public/_headers`.
+- `negocio.json → sitio.url` es el único lugar de la dirección del sitio; `sitio.temporal: true` fuerza `noindex` en todas las páginas.
 - Ningún texto o dato del negocio dentro de componentes: todo sale de `contenido/`.
 - Datos inventados llevan `"esEjemplo": true` (en `negocio.json`, por bloque). Mientras se publique alguno: franja "Sitio de muestra" + `noindex`. Secciones desactivadas no cuentan. `5491100000000` cuenta siempre como ejemplo.
 - Sección opcional se muestra solo si está en `true` en `secciones.json` y tiene elementos; si no, tampoco va al menú.

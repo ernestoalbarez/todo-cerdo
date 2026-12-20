@@ -279,6 +279,13 @@ if (preguntasFrecuentes)
 
 export const datosDeEjemplo = { hay: pendientes.length > 0, pendientes };
 
+/** Las páginas no se indexan mientras haya datos de ejemplo o el sitio sea temporal. */
+export const noIndexar = datosDeEjemplo.hay || negocio.sitio.temporal;
+const pendientesPublicacion: string[] = [];
+if (negocio.sitio.temporal) {
+  pendientesPublicacion.push('negocio.json → sitio.temporal está en true: todas las páginas llevan noindex. Ponelo en false al pasar al dominio definitivo.');
+}
+
 /* ---------- Fotos y videos que faltan ---------- */
 
 function revisarArchivo(ruta: string | undefined, tipo: 'foto' | 'video', donde: string) {
@@ -290,6 +297,7 @@ function revisarArchivo(ruta: string | undefined, tipo: 'foto' | 'video', donde:
   advertencias.push(`Falta ${tipo === 'foto' ? 'la foto' : 'el video'} "${normalizarRuta(ruta, tipo)}" en ${carpeta} (${donde}).${pista} ${efecto}`);
 }
 
+revisarArchivo(negocio.textos.inicio.imagen, 'foto', 'negocio.json → textos.inicio');
 for (const p of productos) revisarArchivo(p.imagen, 'foto', `productos.json → ${p.id}`);
 for (const g of galeria?.lista ?? []) {
   if (g.tipo === 'foto') revisarArchivo(g.archivo, 'foto', 'galeria.json');
@@ -311,6 +319,9 @@ const reporte = [
         .map((p) => `  • ${p}`)
         .join('\n')}`
     : '\n✅ No quedan datos de ejemplo publicados.',
+  pendientesPublicacion.length > 0
+    ? `\n🌐 Antes de publicar en el dominio definitivo:\n${pendientesPublicacion.map((p) => `  • ${p}`).join('\n')}`
+    : '',
 ].join('\n');
 if (g.__todoCerdoReporte !== reporte) {
   g.__todoCerdoReporte = reporte;

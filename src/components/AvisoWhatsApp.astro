@@ -1,0 +1,130 @@
+---
+/**
+ * Aviso para cuando el número de WhatsApp es de ejemplo.
+ * Los botones de WhatsApp llevan acá (#aviso-whatsapp) en lugar de abrir un chat.
+ * - Sin JavaScript: se muestra con :target y recibe el foco por ser destino del enlace.
+ * - Con JavaScript: se abre sin mover la página, recibe el foco, muestra el mensaje
+ *   que se enviaría y al cerrarlo el foco vuelve al botón que lo abrió.
+ */
+import Icono from './Icono.astro';
+import { negocio } from '../lib/contenido';
+import { ID_AVISO_NUMERO } from '../lib/whatsapp';
+
+const t = negocio.textos.avisoNumeroEjemplo;
+---
+
+<section
+  id={ID_AVISO_NUMERO}
+  class="aviso-wa"
+  tabindex="-1"
+  aria-labelledby="aviso-wa-titulo"
+  aria-describedby="aviso-wa-texto"
+>
+  <div class="aviso-wa__caja">
+    <h2 id="aviso-wa-titulo" class="aviso-wa__titulo">
+      <Icono nombre="alerta" />
+      <span>{t.titulo}</span>
+    </h2>
+    <p id="aviso-wa-texto">{t.texto}</p>
+    <p class="aviso-wa__mensaje" data-aviso-mensaje hidden>
+      {t.mensaje} <q data-aviso-mensaje-texto></q>
+    </p>
+    <button type="button" class="boton boton--primario" data-aviso-cerrar hidden>{t.cerrar}</button>
+  </div>
+</section>
+
+<script>
+  const aviso = document.getElementById('aviso-whatsapp');
+  if (aviso) {
+    const bloqueMensaje = aviso.querySelector<HTMLElement>('[data-aviso-mensaje]');
+    const textoMensaje = aviso.querySelector<HTMLElement>('[data-aviso-mensaje-texto]');
+    const cerrar = aviso.querySelector<HTMLButtonElement>('[data-aviso-cerrar]');
+    let origen: HTMLElement | null = null;
+
+    if (cerrar) cerrar.hidden = false;
+
+    const abrir = (boton: HTMLElement) => {
+      origen = boton;
+      const mensaje = boton.dataset.mensaje ?? '';
+      if (bloqueMensaje && textoMensaje) {
+        textoMensaje.textContent = mensaje;
+        bloqueMensaje.hidden = mensaje === '';
+      }
+      aviso.dataset.abierto = '';
+      aviso.focus({ preventScroll: true });
+    };
+
+    const ocultar = () => {
+      delete aviso.dataset.abierto;
+      if (location.hash === '#aviso-whatsapp') {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      origen?.focus();
+      origen = null;
+    };
+
+    document.addEventListener('click', (e) => {
+      const objetivo = e.target as Element | null;
+      const boton = objetivo?.closest<HTMLElement>('a[data-whatsapp-ejemplo]');
+      if (boton) {
+        e.preventDefault();
+        abrir(boton);
+      } else if (objetivo?.closest('[data-aviso-cerrar]')) {
+        ocultar();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && 'abierto' in aviso.dataset) ocultar();
+    });
+  }
+</script>
+
+<style>
+  .aviso-wa {
+    display: none;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 60;
+    padding: var(--esp-2);
+    padding-bottom: calc(var(--esp-2) + env(safe-area-inset-bottom));
+  }
+  .aviso-wa:target,
+  .aviso-wa[data-abierto] {
+    display: block;
+  }
+  .aviso-wa:focus-visible {
+    outline: none;
+  }
+  .aviso-wa:focus-visible .aviso-wa__caja {
+    outline: 3px solid var(--c-foco);
+    outline-offset: 3px;
+  }
+  .aviso-wa__caja {
+    max-width: 36rem;
+    margin-inline: auto;
+    background: var(--c-aviso-fondo);
+    color: var(--c-aviso-texto);
+    border: 2px solid var(--c-mostaza);
+    border-radius: var(--radio);
+    box-shadow: 0 10px 30px rgb(43 29 22 / 0.25);
+    padding: var(--esp-3);
+  }
+  .aviso-wa__titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-1);
+    font-size: var(--t-h3);
+    color: inherit;
+  }
+  .aviso-wa__titulo svg {
+    flex: none;
+  }
+  .aviso-wa__mensaje q {
+    font-weight: 700;
+  }
+  p:last-of-type {
+    margin-bottom: var(--esp-2);
+  }
+</style>

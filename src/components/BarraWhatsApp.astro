@@ -1,0 +1,31 @@
+---
+/** Barra fija con "Pedir por WhatsApp", solo en celulares. El body deja lugar abajo para que no tape nada. */
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { negocio } from '../lib/contenido';
+---
+
+<div class="barra-wa">
+  <BotonWhatsApp texto={negocio.textos.botones.pedirWhatsapp} mensaje={negocio.contacto.mensajeInicial} tamano="grande" />
+</div>
+
+<style>
+  .barra-wa {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: 0.625rem var(--esp-2);
+    padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));
+    background: rgb(251 245 236 / 0.97);
+    border-top: 1px solid var(--c-borde);
+    box-shadow: 0 -4px 14px rgb(43 29 22 / 0.08);
+  }
+  .barra-wa :global(.boton) {
+    width: 100%;
+  }
+  @media (min-width: 48rem) {
+    .barra-wa {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+/**
+ * Botón que abre WhatsApp con un mensaje armado.
+ * Si el número es de ejemplo, no abre ningún chat: lleva al aviso #aviso-whatsapp.
+ */
+import Icono from './Icono.astro';
+import { negocio, numeroWhatsappEsEjemplo } from '../lib/contenido';
+import { crearEnlaceWhatsApp, ID_AVISO_NUMERO } from '../lib/whatsapp';
+
+interface Props {
+  texto: string;
+  mensaje: string;
+  /** Texto completo para lectores de pantalla, si el visible es corto (ej.: "Pedir Bondiola por WhatsApp"). */
+  etiqueta?: string;
+  tamano?: 'normal' | 'chico' | 'grande';
+  class?: string;
+}
+
+const { texto, mensaje, etiqueta, tamano = 'normal', class: clase } = Astro.props;
+const href = numeroWhatsappEsEjemplo
+  ? `#${ID_AVISO_NUMERO}`
+  : crearEnlaceWhatsApp(negocio.contacto.whatsapp, mensaje);
+---
+
+<a
+  class:list={['boton', 'boton--whatsapp', `boton--${tamano}`, clase]}
+  href={href}
+  aria-label={etiqueta}
+  data-whatsapp-ejemplo={numeroWhatsappEsEjemplo ? '' : undefined}
+  data-mensaje={numeroWhatsappEsEjemplo ? mensaje : undefined}
+>
+  <Icono nombre="chat" />
+  <span>{texto}</span>
+</a>

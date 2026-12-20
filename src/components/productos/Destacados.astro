@@ -1,0 +1,31 @@
+---
+/** Productos destacados en el inicio: hasta 6, con botón al catálogo completo. */
+import GrillaProductos from './GrillaProductos.astro';
+import Icono from '../Icono.astro';
+import { negocio, productos, ANCLAS } from '../../lib/contenido';
+
+const MAXIMO = 6;
+const marcados = productos.filter((p) => p.destacado);
+// Si nadie marcó destacados, se muestran los primeros disponibles.
+const lista = (marcados.length > 0 ? marcados : productos.filter((p) => p.disponible)).slice(0, MAXIMO);
+const t = negocio.textos;
+---
+
+<section id={ANCLAS.destacados} class="seccion" aria-labelledby="destacados-titulo">
+  <div class="contenedor">
+    <div class="seccion__cabecera">
+      <h2 id="destacados-titulo">{t.productos.tituloDestacados}</h2>
+    </div>
+    <GrillaProductos productos={lista} nivel={3} />
+    {
+      productos.length > 0 && (
+        <div class="seccion__acciones">
+          <a class="boton boton--primario boton--grande" href={`${import.meta.env.BASE_URL}productos/`}>
+            <span>{t.botones.verTodos}</span>
+            <Icono nombre="flecha" />
+          </a>
+        </div>
+      )
+    }
+  </div>
+</section>

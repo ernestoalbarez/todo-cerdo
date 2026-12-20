@@ -3,7 +3,8 @@
 
   "sitio": {
     "esEjemplo": true,
-    "url": "https://todocerdo.example"
+    "url": "https://todocerdo.example",
+    "temporal": true
   },
 
   "contacto": {
@@ -59,7 +60,9 @@
     "descripcion": "Carnicería de cerdo: cortes frescos, todo para la parrilla, elaborados y fiambres. Pedí por WhatsApp y retirá o recibí en tu casa.",
     "inicio": {
       "titulo": "Carne de cerdo fresca, cerca de tu casa",
-      "bajada": "Cortes frescos, todo para la parrilla, milanesas y fiambres. Elegí lo que querés y pedilo por WhatsApp."
+      "bajada": "Cortes frescos, todo para la parrilla, milanesas y fiambres. Elegí lo que querés y pedilo por WhatsApp.",
+      "imagen": "inicio/portada.svg",
+      "textoAlternativo": "Ilustración de varios cortes de cerdo sobre una tabla de madera: bondiola, carré y chorizos"
     },
     "botones": {
       "pedirWhatsapp": "Pedir por WhatsApp",
@@ -72,9 +75,11 @@
       "tituloCatalogo": "Nuestros productos",
       "bajadaCatalogo": "Tocá una categoría para ver solo esos productos.",
       "todas": "Todos",
+      "filtrar": "Elegí una categoría",
       "consultarPrecio": "Consultar precio",
       "sinStock": "Sin stock por ahora",
-      "catalogoVacio": "Estamos actualizando la lista de productos. Escribinos y te contamos qué hay hoy."
+      "catalogoVacio": "Estamos actualizando la lista de productos. Escribinos y te contamos qué hay hoy.",
+      "unidades": { "kg": "el kg", "unidad": "la unidad", "pack": "el pack" }
     },
     "comoPedir": {
       "titulo": "Cómo pedir",
@@ -118,6 +123,23 @@
       "recetas": "Ideas para cocinar",
       "preguntasFrecuentes": "Preguntas frecuentes"
     },
-    "avisoNumeroEjemplo": "Este botón todavía no está conectado: el número de WhatsApp es de ejemplo. Cuando el negocio cargue su número real, el botón va a abrir el chat."
+    "avisoNumeroEjemplo": {
+      "titulo": "Número de WhatsApp de ejemplo",
+      "texto": "Este botón todavía no está conectado: el número de WhatsApp es de ejemplo. Cuando el negocio cargue su número real, el botón va a abrir el chat.",
+      "mensaje": "Este es el mensaje que se va a enviar:",
+      "cerrar": "Entendido"
+    },
+    "avisoMuestra": "Sitio de muestra: datos de ejemplo",
+    "accesibilidad": {
+      "saltarContenido": "Ir al contenido",
+      "menu": "Menú principal",
+      "inicio": "Ir al inicio",
+      "pedirProducto": "Pedir {producto} por WhatsApp"
+    },
+    "noEncontrada": {
+      "titulo": "No encontramos esta página",
+      "texto": "Puede que el enlace esté mal escrito o que la página ya no exista. Volvé al inicio o escribinos por WhatsApp.",
+      "volver": "Volver al inicio"
+    }
   }
 }

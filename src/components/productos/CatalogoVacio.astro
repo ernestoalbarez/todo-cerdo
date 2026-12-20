@@ -1,0 +1,22 @@
+---
+/** Mensaje amable cuando no hay productos para mostrar, con botón a WhatsApp. */
+import BotonWhatsApp from '../BotonWhatsApp.astro';
+import { negocio } from '../../lib/contenido';
+---
+
+<div class="vacio">
+  <p>{negocio.textos.productos.catalogoVacio}</p>
+  <BotonWhatsApp texto={negocio.textos.botones.pedirWhatsapp} mensaje={negocio.contacto.mensajeInicial} />
+</div>
+
+<style>
+  .vacio {
+    max-width: 36rem;
+    padding: var(--esp-4) var(--esp-3);
+    background: var(--c-superficie);
+    border: 2px dashed var(--c-borde);
+    border-radius: var(--radio);
+    text-align: center;
+    margin-inline: auto;
+  }
+</style>

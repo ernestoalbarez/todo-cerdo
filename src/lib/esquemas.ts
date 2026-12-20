@@ -105,6 +105,8 @@ export const esquemaNegocio = z.strictObject({
   sitio: z.strictObject({
     esEjemplo,
     url: urlWeb,
+    /** true mientras el sitio esté en una dirección provisoria: todas las páginas llevan noindex. */
+    temporal: z.boolean(),
   }),
   contacto: z.strictObject({
     esEjemplo,
@@ -170,7 +172,9 @@ export const esquemaNegocio = z.strictObject({
   textos: z.strictObject({
     esEjemplo,
     descripcion: texto,
-    inicio: z.strictObject({ titulo: texto, bajada: texto }),
+    inicio: z
+      .strictObject({ titulo: texto, bajada: texto, imagen: rutaArchivo.optional(), textoAlternativo: textoOpcional })
+      .refine(conTextoAlternativo, pideTextoAlternativo),
     botones: z.strictObject({
       pedirWhatsapp: texto,
       pedirProducto: texto,
@@ -182,9 +186,11 @@ export const esquemaNegocio = z.strictObject({
       tituloCatalogo: texto,
       bajadaCatalogo: textoOpcional,
       todas: texto,
+      filtrar: texto,
       consultarPrecio: texto,
       sinStock: texto,
       catalogoVacio: texto,
+      unidades: z.strictObject({ kg: texto, unidad: texto, pack: texto }),
     }),
     comoPedir: z.strictObject({
       titulo: texto,
@@ -226,7 +232,17 @@ export const esquemaNegocio = z.strictObject({
       recetas: texto,
       preguntasFrecuentes: texto,
     }),
-    avisoNumeroEjemplo: texto,
+    avisoNumeroEjemplo: z.strictObject({ titulo: texto, texto: texto, mensaje: texto, cerrar: texto }),
+    avisoMuestra: texto,
+    accesibilidad: z.strictObject({
+      saltarContenido: texto,
+      menu: texto,
+      inicio: texto,
+      pedirProducto: texto.refine((v) => v.includes('{producto}'), {
+        message: 'Tiene que incluir {producto}. Ejemplo: "Pedir {producto} por WhatsApp".',
+      }),
+    }),
+    noEncontrada: z.strictObject({ titulo: texto, texto: texto, volver: texto }),
   }),
 });
 

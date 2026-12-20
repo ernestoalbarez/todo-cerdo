@@ -1,0 +1,77 @@
+---
+/**
+ * Filtro por categoría, sin JavaScript: cada categoría es una página
+ * (/productos/ y /productos/<categoria>/). La actual se marca con aria-current.
+ */
+import { negocio } from '../../lib/contenido';
+import type { Categoria } from '../../lib/esquemas';
+
+interface Props {
+  categorias: Categoria[];
+  /** id de la categoría actual, o undefined para "Todos". */
+  actual?: string;
+}
+const { categorias, actual } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const t = negocio.textos.productos;
+const opciones = [
+  { id: undefined, nombre: t.todas, href: `${base}productos/` },
+  ...categorias.map((c) => ({ id: c.id, nombre: c.nombre, href: `${base}productos/${c.id}/` })),
+];
+---
+
+<nav class="filtro" aria-labelledby="filtro-titulo">
+  <p id="filtro-titulo" class="filtro__titulo">{t.filtrar}</p>
+  <ul class="filtro__lista">
+    {
+      opciones.map((o) => (
+        <li>
+          <a href={o.href} aria-current={o.id === actual ? 'page' : undefined}>
+            {o.nombre}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .filtro {
+    margin-bottom: var(--esp-4);
+  }
+  .filtro__titulo {
+    font-weight: 700;
+    margin-bottom: var(--esp-1);
+  }
+  .filtro__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .filtro__lista a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alto-boton);
+    padding: 0.5rem 1.125rem;
+    border: 2px solid var(--c-primario);
+    border-radius: 999px;
+    background: var(--c-superficie);
+    color: var(--c-primario-oscuro);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .filtro__lista a:hover {
+    background: var(--c-rosa-suave);
+  }
+  .filtro__lista a[aria-current='page'] {
+    background: var(--c-primario);
+    color: #fff;
+  }
+  .filtro__lista a[aria-current='page']::before {
+    content: '✓' / '';
+    margin-right: 0.25em;
+  }
+</style>

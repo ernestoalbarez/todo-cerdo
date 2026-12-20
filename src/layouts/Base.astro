@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css';
 import AvisoMuestra from '../components/AvisoMuestra.astro';
-import { negocio, datosDeEjemplo } from '../lib/contenido';
+import Encabezado from '../components/Encabezado.astro';
+import BarraWhatsApp from '../components/BarraWhatsApp.astro';
+import AvisoWhatsApp from '../components/AvisoWhatsApp.astro';
+import { negocio, datosDeEjemplo, noIndexar, numeroWhatsappEsEjemplo } from '../lib/contenido';
 
 interface Props {
   /** Título de la página. Si no se pasa, se usa el nombre del negocio. */
@@ -21,7 +24,7 @@ const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
-    {datosDeEjemplo.hay && <meta name="robots" content="noindex, nofollow" />}
+    {noIndexar && <meta name="robots" content="noindex, nofollow" />}
     {urlCanonica && <link rel="canonical" href={urlCanonica} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#9e2b25" />
@@ -33,12 +36,14 @@ const urlCanonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : 
     {urlCanonica && <meta property="og:url" content={urlCanonica} />}
   </head>
   <body>
-    <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
-    {datosDeEjemplo.hay && <AvisoMuestra />}
-    <slot name="encabezado" />
+    <a class="saltar-contenido" href="#contenido">{negocio.textos.accesibilidad.saltarContenido}</a>
+    {datosDeEjemplo.hay && <AvisoMuestra texto={negocio.textos.avisoMuestra} />}
+    <Encabezado />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
     <slot name="pie" />
+    <BarraWhatsApp />
+    {numeroWhatsappEsEjemplo && <AvisoWhatsApp />}
   </body>
 </html>

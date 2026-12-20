@@ -1,0 +1,148 @@
+---
+/** Tarjeta de un producto: foto, nombre, precio (o "Consultar precio") y botón "Pedir" (o "Sin stock por ahora"). */
+import Foto from '../Foto.astro';
+import Icono from '../Icono.astro';
+import BotonWhatsApp from '../BotonWhatsApp.astro';
+import { negocio, categorias } from '../../lib/contenido';
+import { armarMensajeProducto } from '../../lib/whatsapp';
+import { formatearPrecio, completar } from '../../lib/formato';
+import type { Producto } from '../../lib/esquemas';
+
+interface Props {
+  producto: Producto;
+  /** Nivel del título según dónde esté la tarjeta (h2 en una página, h3 dentro de una sección). */
+  nivel?: 2 | 3;
+}
+
+const { producto: p, nivel = 3 } = Astro.props;
+const t = negocio.textos;
+const Titulo = `h${nivel}` as 'h2' | 'h3';
+const categoria = categorias.find((c) => c.id === p.categoria)?.nombre;
+const tienePrecio = typeof p.precio === 'number';
+---
+
+<article class:list={['producto', { 'producto--sin-stock': !p.disponible }]}>
+  <div class="producto__foto">
+    <Foto ruta={p.imagen} alt={p.textoAlternativo ?? ''} reemplazo={p.categoria} />
+  </div>
+  <div class="producto__cuerpo">
+    <Titulo class="producto__nombre">{p.nombre}</Titulo>
+    {categoria && <p class="producto__categoria">{categoria}</p>}
+    {p.descripcion && <p class="producto__descripcion">{p.descripcion}</p>}
+    <div class="producto__pie">
+      {
+        tienePrecio ? (
+          <p class="producto__precio">
+            <strong>{formatearPrecio(p.precio as number)}</strong> <span>{t.productos.unidades[p.unidad]}</span>
+          </p>
+        ) : (
+          <p class="producto__precio producto__precio--consultar">{t.productos.consultarPrecio}</p>
+        )
+      }
+      {
+        p.disponible ? (
+          <BotonWhatsApp
+            texto={t.botones.pedirProducto}
+            mensaje={armarMensajeProducto(negocio.contacto.mensajeProducto, p.nombre)}
+            etiqueta={completar(t.accesibilidad.pedirProducto, { producto: p.nombre })}
+            class="producto__boton"
+          />
+        ) : (
+          <p class="producto__sin-stock">
+            <Icono nombre="alerta" />
+            <span>{t.productos.sinStock}</span>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .producto {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--c-superficie);
+    border: 1px solid var(--c-borde);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+  }
+  .producto__foto {
+    aspect-ratio: 4 / 3;
+    background: var(--c-rosa);
+  }
+  .producto__foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .producto--sin-stock .producto__foto :global(img) {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+  }
+  .producto__cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--esp-2) var(--esp-2) var(--esp-3);
+  }
+  .producto__nombre {
+    margin-bottom: 0.25rem;
+  }
+  .producto__categoria {
+    order: -1;
+    margin-bottom: 0.25rem;
+    color: var(--c-texto-suave);
+    font-size: var(--t-chico);
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .producto__descripcion {
+    color: var(--c-texto-suave);
+  }
+  .producto__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem var(--esp-2);
+    margin-top: auto;
+    padding-top: var(--esp-1);
+  }
+  .producto__pie p {
+    margin: 0;
+  }
+  .producto__precio strong {
+    font-family: var(--f-titulos);
+    font-size: 1.5rem;
+    color: var(--c-texto);
+  }
+  .producto__precio span {
+    color: var(--c-texto-suave);
+  }
+  .producto__precio--consultar {
+    font-weight: 700;
+    color: var(--c-primario-oscuro);
+  }
+  .producto__pie > :global(.producto__boton) {
+    flex: 1 0 auto;
+    max-width: 100%;
+  }
+  .producto__sin-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--alto-boton);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--c-aviso-fondo);
+    color: var(--c-aviso-texto);
+    font-weight: 700;
+  }
+  .producto__sin-stock :global(svg) {
+    flex: none;
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+/** Página de catálogo (todos los productos o una categoría), con filtro por categoría. */
+import Base from '../../layouts/Base.astro';
+import FiltroCategorias from './FiltroCategorias.astro';
+import GrillaProductos from './GrillaProductos.astro';
+import { negocio, productos, categorias } from '../../lib/contenido';
+
+interface Props {
+  /** id de la categoría, o undefined para ver todos. */
+  categoria?: string;
+}
+const { categoria } = Astro.props;
+const t = negocio.textos.productos;
+const conProductos = categorias.filter((c) => productos.some((p) => p.categoria === c.id));
+const nombreCategoria = categorias.find((c) => c.id === categoria)?.nombre;
+const lista = categoria ? productos.filter((p) => p.categoria === categoria) : productos;
+const titulo = nombreCategoria ?? t.tituloCatalogo;
+---
+
+<Base titulo={titulo}>
+  <section class="seccion catalogo" aria-labelledby="catalogo-titulo">
+    <div class="contenedor">
+      <div class="seccion__cabecera">
+        <h1 id="catalogo-titulo">{titulo}</h1>
+        {t.bajadaCatalogo && conProductos.length > 1 && <p>{t.bajadaCatalogo}</p>}
+      </div>
+      {conProductos.length > 1 && <FiltroCategorias categorias={conProductos} actual={categoria} />}
+      <GrillaProductos productos={lista} nivel={2} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .catalogo {
+    padding-top: var(--esp-4);
+  }
+  .catalogo h1 {
+    color: var(--c-primario-oscuro);
+  }
+  .catalogo :global(.producto__nombre) {
+    font-size: var(--t-h3);
+  }
+</style>

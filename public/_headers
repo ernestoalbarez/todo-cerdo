@@ -1,0 +1,13 @@
+# Encabezados HTTP para Netlify (este archivo viaja dentro de dist/).
+
+# Archivos con hash en el nombre (CSS, fotos optimizadas, fuentes): caché larga.
+# Si cambian, cambia el nombre, así que nunca se ve una versión vieja.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Todo el sitio. El HTML no lleva caché larga: Netlify lo revalida en cada visita.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

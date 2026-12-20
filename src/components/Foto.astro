@@ -11,6 +11,11 @@ import { cargarFoto } from '../lib/medios';
 interface Props {
   ruta?: string;
   alt: string;
+  /**
+   * Texto alternativo si se muestra el dibujo de reemplazo. Por defecto vacío
+   * (decorativo), para no describir una foto que no está: el nombre ya figura al lado.
+   */
+  altReemplazo?: string;
   /** Nombre del dibujo de reemplazo en src/placeholders (por ejemplo, la categoría). */
   reemplazo?: string;
   /** Anchos que se generan, en píxeles. */
@@ -24,6 +29,7 @@ interface Props {
 const {
   ruta,
   alt,
+  altReemplazo = '',
   reemplazo,
   anchos = [360, 560, 800],
   sizes = '(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 100vw',
@@ -32,7 +38,7 @@ const {
 } = Astro.props;
 
 const { imagen, esReemplazo } = await cargarFoto(ruta, reemplazo);
-const textoAlt = esReemplazo ? `${alt} (foto no disponible)` : alt;
+const textoAlt = esReemplazo ? altReemplazo : alt;
 const carga = prioritaria ? 'eager' : 'lazy';
 ---
 
