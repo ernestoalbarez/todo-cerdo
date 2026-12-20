@@ -13,17 +13,20 @@ interface Props {
   /** Texto completo para lectores de pantalla, si el visible es corto (ej.: "Pedir Bondiola por WhatsApp"). */
   etiqueta?: string;
   tamano?: 'normal' | 'chico' | 'grande';
+  /** "enlace": se ve como un enlace de texto (por ejemplo, "Consultanos por WhatsApp"). */
+  estilo?: 'boton' | 'enlace';
   class?: string;
 }
 
-const { texto, mensaje, etiqueta, tamano = 'normal', class: clase } = Astro.props;
+const { texto, mensaje, etiqueta, tamano = 'normal', estilo = 'boton', class: clase } = Astro.props;
+const clases = estilo === 'enlace' ? ['enlace-wa'] : ['boton', 'boton--whatsapp', `boton--${tamano}`];
 const href = numeroWhatsappEsEjemplo
   ? `#${ID_AVISO_NUMERO}`
   : crearEnlaceWhatsApp(negocio.contacto.whatsapp, mensaje);
 ---
 
 <a
-  class:list={['boton', 'boton--whatsapp', `boton--${tamano}`, clase]}
+  class:list={[...clases, clase]}
   href={href}
   aria-label={etiqueta}
   data-whatsapp-ejemplo={numeroWhatsappEsEjemplo ? '' : undefined}

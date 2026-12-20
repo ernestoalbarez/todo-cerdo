@@ -1,0 +1,81 @@
+---
+/** Cómo pedir: 3 pasos numerados y el botón de WhatsApp. */
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { negocio, ANCLAS } from '../lib/contenido';
+
+const t = negocio.textos;
+---
+
+<section id={ANCLAS.comoPedir} class="seccion seccion--rosa" aria-labelledby="como-pedir-titulo">
+  <div class="contenedor">
+    <div class="seccion__cabecera">
+      <h2 id="como-pedir-titulo">{t.comoPedir.titulo}</h2>
+    </div>
+    <ol class="pasos" role="list">
+      {
+        t.comoPedir.pasos.map((paso, i) => (
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="paso__titulo">
+                <span class="solo-lectores">{i + 1}. </span>
+                {paso.titulo}
+              </h3>
+              <p>{paso.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="seccion__acciones">
+      <BotonWhatsApp texto={t.botones.pedirWhatsapp} mensaje={negocio.contacto.mensajeInicial} tamano="grande" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .pasos {
+    display: grid;
+    gap: var(--esp-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .paso {
+    display: flex;
+    flex-wrap: wrap; /* con el texto muy agrandado, el número pasa arriba */
+    gap: var(--esp-2);
+    align-items: flex-start;
+  }
+  .paso__numero {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--c-primario);
+    color: #fff;
+    font-family: var(--f-titulos);
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .paso > div {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  .paso__titulo {
+    margin-bottom: 0.25rem;
+  }
+  .paso p {
+    margin: 0;
+  }
+  @media (min-width: 48rem) {
+    .pasos {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .paso {
+      flex-direction: column;
+    }
+  }
+</style>

@@ -44,7 +44,6 @@
   --radio-chico: 0.5rem;
   --sombra: 0 1px 2px rgb(43 29 22 / 0.06), 0 4px 14px rgb(43 29 22 / 0.07);
   --alto-boton: 3rem; /* 48 px */
-  --alto-barra-whatsapp: 5rem; /* 0.625rem + 3.5rem + 0.625rem + borde */
 }
 
 /* ---------- Reset mínimo ---------- */
@@ -88,6 +87,8 @@ h3 {
   margin: 0 0 var(--esp-2);
   text-wrap: balance;
   font-weight: 750;
+  /* con el texto muy agrandado, las palabras largas se cortan con guion en vez de desbordar */
+  hyphens: auto;
 }
 h1 { font-size: var(--t-h1); }
 h2 { font-size: var(--t-h2); color: var(--c-primario-oscuro); }
@@ -119,13 +120,16 @@ a:hover {
 
 /* ---------- Utilidades ---------- */
 .contenedor {
+  --margen-lateral: var(--esp-2);
   width: 100%;
   max-width: var(--ancho-max);
   margin-inline: auto;
-  padding-inline: var(--esp-2);
+  /* safe-area: en iPhone apaisado, que el contenido no quede debajo de la muesca */
+  padding-left: max(var(--margen-lateral), env(safe-area-inset-left));
+  padding-right: max(var(--margen-lateral), env(safe-area-inset-right));
 }
 @media (min-width: 48rem) {
-  .contenedor { padding-inline: var(--esp-4); }
+  .contenedor { --margen-lateral: var(--esp-4); }
 }
 
 .solo-lectores {
@@ -173,6 +177,13 @@ a:hover {
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+.boton {
+  max-width: 100%;
+}
+.boton > span {
+  min-width: 0;
+  overflow-wrap: anywhere; /* solo se nota con el texto agrandado */
 }
 .boton svg {
   width: 1.375em;
@@ -237,12 +248,9 @@ a:hover {
   font-size: 1.1875rem;
 }
 
-/* ---------- Lugar para la barra fija de WhatsApp (solo celular) ---------- */
-@media (max-width: 47.99rem) {
-  body {
-    padding-bottom: calc(var(--alto-barra-whatsapp) + env(safe-area-inset-bottom));
-  }
-}
+/* La barra de WhatsApp del celular es "sticky" y va al final de <body>:
+   al llegar al final de la página ocupa su propio lugar y nunca tapa contenido
+   (ver src/components/BarraWhatsApp.astro). */
 
 /* ---------- Encabezado de sección ---------- */
 .seccion__cabecera {
@@ -257,4 +265,58 @@ a:hover {
   display: flex;
   justify-content: center;
   margin-top: var(--esp-4);
+}
+
+/* ---------- Enlace de WhatsApp con forma de texto ---------- */
+.enlace-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--alto-boton);
+  color: var(--c-whatsapp-oscuro);
+  font-weight: 700;
+}
+.enlace-wa:hover {
+  color: var(--c-texto);
+}
+.enlace-wa svg {
+  width: 1.375em;
+  height: 1.375em;
+  flex: none;
+}
+
+/* ---------- Marca "Dato de ejemplo" ---------- */
+.marca-ejemplo {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--c-mostaza);
+  border-radius: 999px;
+  background: var(--c-aviso-fondo);
+  color: var(--c-aviso-texto);
+  font-family: var(--f-texto);
+  font-size: var(--t-chico);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+/* ---------- Tarjeta de información ---------- */
+.tarjeta-info {
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--radio);
+  padding: var(--esp-3);
+  box-shadow: var(--sombra);
+}
+.tarjeta-info h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--c-primario-oscuro);
+}
+.tarjeta-info > :last-child {
+  margin-bottom: 0;
 }

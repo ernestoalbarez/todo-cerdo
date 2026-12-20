@@ -1,0 +1,152 @@
+---
+/** Entrega y retiro: de un vistazo, con "Consultanos por WhatsApp" donde falte un dato. */
+import Icono from './Icono.astro';
+import MarcaEjemplo from './MarcaEjemplo.astro';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { negocio, ANCLAS } from '../lib/contenido';
+import { completar } from '../lib/formato';
+
+const e = negocio.entrega;
+const t = negocio.textos.entrega;
+
+type Dato = { titulo: string; lista?: string[]; texto?: string };
+const datos: Dato[] = [
+  ...(e.envioADomicilio
+    ? [
+        { titulo: t.zonas, lista: e.zonas },
+        { titulo: t.dias, texto: e.dias },
+        { titulo: t.costo, texto: e.costo },
+      ]
+    : []),
+  { titulo: t.condiciones, lista: e.condiciones },
+  { titulo: t.pagos, lista: e.formasDePago },
+];
+const vacio = (d: Dato) => (d.lista ? d.lista.length === 0 : !d.texto);
+const modos = [
+  { titulo: t.retiro, activo: e.retiroEnLocal },
+  { titulo: t.envio, activo: e.envioADomicilio },
+];
+---
+
+<section id={ANCLAS.entrega} class="seccion" aria-labelledby="entrega-titulo">
+  <div class="contenedor">
+    <div class="seccion__cabecera">
+      <h2 id="entrega-titulo">{t.titulo}</h2>
+      {e.esEjemplo && <MarcaEjemplo />}
+    </div>
+
+    <ul class="modos" role="list">
+      {
+        modos.map((m) => (
+          <li class:list={['modo', { 'modo--no': !m.activo }]}>
+            <span class="modo__icono">
+              <Icono nombre={m.activo ? 'check' : 'alerta'} />
+            </span>
+            <span>
+              <strong>{m.titulo}:</strong> {m.activo ? t.disponible : t.noDisponible}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <dl class="datos">
+      {
+        datos.map((d) => (
+          <div class="tarjeta-info dato">
+            <dt>{d.titulo}</dt>
+            <dd>
+              {vacio(d) ? (
+                <BotonWhatsApp
+                  estilo="enlace"
+                  texto={t.consultar}
+                  mensaje={completar(t.consultarMensaje, { dato: d.titulo.toLowerCase() })}
+                />
+              ) : d.lista ? (
+                <ul>
+                  {d.lista.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{d.texto}</p>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .seccion__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .seccion__cabecera h2 {
+    margin: 0;
+  }
+  .modos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    margin: 0 0 var(--esp-3);
+    padding: 0;
+    list-style: none;
+  }
+  .modo {
+    flex: 1 1 16rem;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: var(--esp-2);
+    border-radius: var(--radio);
+    background: #e6f2ea;
+    border: 2px solid var(--c-whatsapp);
+    font-size: 1.1875rem;
+  }
+  .modo__icono {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--c-whatsapp);
+    color: #fff;
+  }
+  .modo--no {
+    background: var(--c-aviso-fondo);
+    border-color: var(--c-mostaza);
+  }
+  .modo--no .modo__icono {
+    background: var(--c-aviso-texto);
+  }
+  .datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--esp-2);
+    margin: 0;
+  }
+  dt {
+    font-family: var(--f-titulos);
+    font-size: var(--t-h3);
+    font-weight: 750;
+    color: var(--c-primario-oscuro);
+    margin-bottom: 0.5rem;
+  }
+  dd {
+    margin: 0;
+  }
+  dd ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  dd p {
+    margin: 0;
+  }
+</style>

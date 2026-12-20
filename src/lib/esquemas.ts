@@ -162,6 +162,9 @@ export const esquemaNegocio = z.strictObject({
     retiroEnLocal: z.boolean(),
     envioADomicilio: z.boolean(),
     zonas: z.array(texto),
+    /** Si falta, la web muestra "Consultanos por WhatsApp". */
+    dias: textoOpcional,
+    costo: textoOpcional,
     condiciones: z.array(texto),
     formasDePago: z.array(texto),
   }),
@@ -203,8 +206,16 @@ export const esquemaNegocio = z.strictObject({
       retiro: texto,
       envio: texto,
       zonas: texto,
+      dias: texto,
+      costo: texto,
       condiciones: texto,
       pagos: texto,
+      disponible: texto,
+      noDisponible: texto,
+      consultar: texto,
+      consultarMensaje: texto.refine((v) => v.includes('{dato}'), {
+        message: 'Tiene que incluir {dato}, que se reemplaza por lo que se consulta. Ejemplo: "Hola, quería consultar: {dato}."',
+      }),
     }),
     contacto: z.strictObject({
       titulo: texto,
@@ -212,7 +223,8 @@ export const esquemaNegocio = z.strictObject({
       horarios: texto,
       telefono: texto,
       redes: texto,
-      verMapa: texto,
+      whatsapp: texto,
+      comoLlegar: texto,
     }),
     menu: z.strictObject({
       productos: texto,
@@ -234,6 +246,8 @@ export const esquemaNegocio = z.strictObject({
     }),
     avisoNumeroEjemplo: z.strictObject({ titulo: texto, texto: texto, mensaje: texto, cerrar: texto }),
     avisoMuestra: texto,
+    marcaEjemplo: texto,
+    pie: z.strictObject({ frase: textoOpcional, derechos: texto }),
     accesibilidad: z.strictObject({
       saltarContenido: texto,
       menu: texto,

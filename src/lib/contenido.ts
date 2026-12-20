@@ -233,7 +233,13 @@ export const numeroWhatsappEsEjemplo = esNumeroDeEjemplo(negocio.contacto.whatsa
 const PRIORIDAD_MENU: SeccionOpcional[] = ['resenas', 'recetas', 'preguntasFrecuentes', 'promociones', 'galeria'];
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const opcionalEnMenu = PRIORIDAD_MENU.find((c) => seccionVisible[c]);
+/**
+ * Secciones opcionales que ya tienen componente en la página de inicio.
+ * Una sección que todavía no se construyó no puede aparecer en el menú.
+ * (Se completa en la Fase 4.)
+ */
+const OPCIONALES_CONSTRUIDAS: SeccionOpcional[] = [];
+const opcionalEnMenu = PRIORIDAD_MENU.find((c) => seccionVisible[c] && OPCIONALES_CONSTRUIDAS.includes(c));
 
 export const menu: { texto: string; href: string }[] = [
   { texto: negocio.textos.menu.productos, href: `${base}productos/` },

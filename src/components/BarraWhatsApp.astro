@@ -1,5 +1,10 @@
 ---
-/** Barra fija con "Pedir por WhatsApp", solo en celulares. El body deja lugar abajo para que no tape nada. */
+/**
+ * Barra con "Pedir por WhatsApp", solo en celulares.
+ * Es "sticky" (no "fixed") y va al final de <body>: mientras se desplaza queda pegada
+ * abajo, y al llegar al final ocupa su propio lugar, así que nunca tapa el último
+ * contenido, aunque el texto se agrande o el botón ocupe dos líneas.
+ */
 import BotonWhatsApp from './BotonWhatsApp.astro';
 import { negocio } from '../lib/contenido';
 ---
@@ -10,12 +15,13 @@ import { negocio } from '../lib/contenido';
 
 <style>
   .barra-wa {
-    position: fixed;
-    inset-inline: 0;
+    position: sticky;
     bottom: 0;
     z-index: 50;
-    padding: 0.625rem var(--esp-2);
-    padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));
+    /* al menos 16 px entre el final del contenido y la barra (20 px, con margen) */
+    margin-top: 1.25rem;
+    padding: 0.625rem max(var(--esp-2), env(safe-area-inset-right)) calc(0.625rem + env(safe-area-inset-bottom))
+      max(var(--esp-2), env(safe-area-inset-left));
     background: rgb(251 245 236 / 0.97);
     border-top: 1px solid var(--c-borde);
     box-shadow: 0 -4px 14px rgb(43 29 22 / 0.08);
@@ -26,6 +32,13 @@ import { negocio } from '../lib/contenido';
   @media (min-width: 48rem) {
     .barra-wa {
       display: none;
+    }
+  }
+  /* Pantalla baja (celular apaisado o texto muy agrandado en el navegador):
+     la barra deja de quedar fija para no tapar media pantalla. Sigue al final de la página. */
+  @media (max-height: 34em) {
+    .barra-wa {
+      position: static;
     }
   }
 </style>

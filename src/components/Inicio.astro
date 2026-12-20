@@ -62,6 +62,8 @@ const servicios = [
   }
   .inicio__grilla {
     display: grid;
+    /* minmax(0, …): la columna nunca se ensancha más que la pantalla (texto al 200 %) */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--esp-4);
     align-items: center;
   }
@@ -111,7 +113,7 @@ const servicios = [
       padding-block: var(--esp-5) var(--esp-6);
     }
     .inicio__grilla {
-      grid-template-columns: 1.1fr 1fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
       gap: var(--esp-5);
     }
     .inicio__acciones > :global(*) {

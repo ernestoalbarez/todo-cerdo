@@ -1,0 +1,155 @@
+---
+/**
+ * Contacto: dirección (con enlace "Cómo llegar"), horarios, teléfono y redes.
+ * Mientras un bloque sea de ejemplo, sus datos se muestran como texto con la marca
+ * "Dato de ejemplo": no llaman, no abren redes ni llevan a una dirección.
+ */
+import Icono from './Icono.astro';
+import MarcaEjemplo from './MarcaEjemplo.astro';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { negocio, ANCLAS, numeroWhatsappEsEjemplo } from '../lib/contenido';
+import { enlaceTelefono, enlaceMapa } from '../lib/enlaces';
+
+const { direccion: dir, horarios, contacto, redes } = negocio;
+const t = negocio.textos.contacto;
+const telefonoEjemplo = contacto.esEjemplo === true || numeroWhatsappEsEjemplo;
+const lineaLocalidad = [dir.localidad, dir.provincia].filter(Boolean).join(', ');
+---
+
+<section id={ANCLAS.contacto} class="seccion seccion--rosa" aria-labelledby="contacto-titulo">
+  <div class="contenedor">
+    <div class="seccion__cabecera">
+      <h2 id="contacto-titulo">{t.titulo}</h2>
+    </div>
+
+    <div class="contacto">
+      <div class="tarjeta-info">
+        <h3>{t.direccion} {dir.esEjemplo && <MarcaEjemplo />}</h3>
+        <address>
+          {dir.calle}<br />
+          {lineaLocalidad}
+        </address>
+        {dir.referencia && <p class="suave">{dir.referencia}</p>}
+        {
+          !dir.esEjemplo && (
+            <a class="boton boton--secundario" href={enlaceMapa(dir)}>
+              <span>{t.comoLlegar}</span>
+              <Icono nombre="flecha" />
+            </a>
+          )
+        }
+      </div>
+
+      <div class="tarjeta-info">
+        <h3>{t.horarios} {horarios.esEjemplo && <MarcaEjemplo />}</h3>
+        <dl class="horarios">
+          {
+            horarios.lista.map((h) => (
+              <div>
+                <dt>{h.dias}</dt>
+                <dd>{h.horas}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        {horarios.nota && <p class="suave">{horarios.nota}</p>}
+      </div>
+
+      <div class="tarjeta-info">
+        <h3>{t.whatsapp} {telefonoEjemplo && <MarcaEjemplo />}</h3>
+        <BotonWhatsApp texto={negocio.textos.botones.pedirWhatsapp} mensaje={contacto.mensajeInicial} />
+        {
+          contacto.telefono && (
+            <p class="telefono">
+              <strong>{t.telefono}:</strong>{' '}
+              {telefonoEjemplo ? (
+                <span>{contacto.telefono}</span>
+              ) : (
+                <a href={enlaceTelefono(contacto.telefono)}>{contacto.telefono}</a>
+              )}
+            </p>
+          )
+        }
+      </div>
+
+      {
+        redes.lista.length > 0 && (
+          <div class="tarjeta-info">
+            <h3>
+              {t.redes} {redes.esEjemplo && <MarcaEjemplo />}
+            </h3>
+            <ul class="redes">
+              {redes.lista.map((r) => (
+                <li>
+                  {redes.esEjemplo ? (
+                    <span>
+                      <strong>{r.nombre}:</strong> {r.usuario ?? r.url}
+                    </span>
+                  ) : (
+                    <a href={r.url}>
+                      <strong>{r.nombre}</strong>
+                      {r.usuario && <span>: {r.usuario}</span>}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--esp-2);
+  }
+  address {
+    font-style: normal;
+    font-size: 1.1875rem;
+    margin-bottom: 0.75rem;
+  }
+  .suave {
+    color: var(--c-texto-suave);
+  }
+  .horarios {
+    margin: 0;
+  }
+  .horarios div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px dashed var(--c-borde);
+  }
+  .horarios div:last-child {
+    border-bottom: 0;
+  }
+  .horarios dt {
+    font-weight: 700;
+  }
+  .horarios dd {
+    margin: 0;
+  }
+  .telefono {
+    margin: var(--esp-2) 0 0;
+  }
+  .telefono a,
+  .redes a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alto-boton);
+  }
+  .redes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .redes li + li {
+    margin-top: 0.25rem;
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+/** Pie de página breve: nombre, una frase y derechos. No repite el contacto. */
+import { negocio } from '../lib/contenido';
+import { completar } from '../lib/formato';
+
+const t = negocio.textos.pie;
+const derechos = completar(t.derechos, { anio: String(new Date().getFullYear()), nombre: negocio.nombre });
+---
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <p class="pie__nombre">{negocio.nombre}</p>
+    {t.frase && <p>{t.frase}</p>}
+    <p class="pie__derechos">{derechos}</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--c-texto);
+    color: #f3e9df;
+    padding-block: var(--esp-4);
+  }
+  .pie__fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem var(--esp-3);
+  }
+  .pie p {
+    margin: 0;
+  }
+  .pie__nombre {
+    font-family: var(--f-titulos);
+    font-weight: 800;
+    font-size: 1.375rem;
+    color: #fff;
+  }
+  .pie__derechos {
+    color: #d9c9bb;
+  }
+  @media (min-width: 48rem) {
+    .pie__derechos {
+      margin-left: auto !important;
+    }
+  }
+</style>
